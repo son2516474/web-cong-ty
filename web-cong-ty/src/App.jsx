@@ -1,5 +1,12 @@
 import { useState } from "react";
 
+const MEDIA = {
+  heroTeam: "/images/hero-team.jpg",
+  servicePm: "/images/service-pm.jpg",
+  projectMou: "/images/project-mou.jpg",
+  careersBooth: "/images/careers-booth.jpg",
+};
+
 const HISTORY = [
   { year: "2017", text: "Thành lập ECOBUY tại Việt Nam." },
   { year: "2018", text: "Mở chi nhánh tại TP. Hồ Chí Minh." },
@@ -16,6 +23,8 @@ const SERVICES = [
     id: "ic",
     title: "Tư vấn đầu tư (Investment Consulting)",
     badge: "> 100 dự án hoàn thành",
+    image: MEDIA.heroTeam,
+    caption: "Khảo sát KCN, kết nối doanh nghiệp & hỗ trợ FDI",
     items: [
       "Hỗ trợ thành lập công ty, nhà máy, văn phòng",
       "Tổ chức & đón tiếp các đoàn khảo sát đầu tư (Investment Tours)",
@@ -29,6 +38,8 @@ const SERVICES = [
     id: "ma",
     title: "Mua bán & sáp nhập (M&A)",
     badge: "> 20 thương vụ hoàn thành",
+    image: MEDIA.projectMou,
+    caption: "Thẩm định, đàm phán & ký kết hợp tác FDI",
     items: [
       "Tư vấn các dự án mua bán công ty, nhà xưởng, đất và kho bãi",
       "Tìm kiếm, đánh giá và xác minh ứng viên M&A tiềm năng",
@@ -40,6 +51,8 @@ const SERVICES = [
     id: "pm",
     title: "Quản lý dự án (Project Management)",
     badge: "> 50 dự án hoàn thành",
+    image: MEDIA.servicePm,
+    caption: "Giám sát công trường, cải tạo & bàn giao thiết bị",
     items: [
       "Xây dựng, lắp đặt hoặc cải tạo nhà xưởng, văn phòng và kho bãi",
       "Hồ sơ FS/EIA – ĐTM: lập, nộp và bảo đảm phê duyệt cho dự án",
@@ -53,6 +66,8 @@ const PROJECTS = {
   ic: {
     label: "Tư vấn đầu tư",
     stat: "100+ dự án đã thực hiện",
+    banner: MEDIA.heroTeam,
+    bannerNote: "Hỗ trợ khảo sát đầu tư, kết nối đối tác Nhật Bản, EU, Hàn Quốc và khu vực.",
     columns: ["STT", "Khách hàng / Tổ chức", "Quốc gia", "Lĩnh vực"],
     rows: [
       ["1", "Hamatra", "Nhật Bản", "Viện dưỡng lão (Nursing Home)"],
@@ -78,6 +93,8 @@ const PROJECTS = {
   ma: {
     label: "Mua bán & Sáp nhập (M&A)",
     stat: "20+ thương vụ đã chốt",
+    banner: MEDIA.projectMou,
+    bannerNote: "Đồng hành từ sàng lọc mục tiêu, rà soát hợp đồng đến lễ ký kết.",
     columns: ["STT", "Bên mua", "Bên bán", "Lĩnh vực"],
     rows: [
       ["1", "Yamada Shokai", "Viet Nhat E&C", "Xây dựng & Cơ điện (M&E)"],
@@ -99,6 +116,8 @@ const PROJECTS = {
   pm: {
     label: "Quản lý dự án",
     stat: "50+ dự án đã hoàn thành",
+    banner: MEDIA.servicePm,
+    bannerNote: "Kiểm định, cải tạo nhà xưởng, văn phòng và lắp đặt dây chuyền sản xuất.",
     columns: ["STT", "Khách hàng / Dự án", "Quốc gia", "Hạng mục"],
     rows: [
       ["1", "Metro Line 3 (Nhổn – Ga Hà Nội)", "Pháp", "Kiểm định rò rỉ khí tại 8 ga trên cao"],
@@ -157,123 +176,116 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, san
 .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 
-/* Header */
 .topbar {
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 10px 28px;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  padding: 10px 28px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 .logo { display: flex; flex-direction: column; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; line-height: 1.1; }
-.logo-title { font-size: 1.5rem; font-weight: 900; letter-spacing: 0.02em; color: var(--eco-dark); }
+.logo-title { font-size: 1.5rem; font-weight: 900; color: var(--eco-dark); }
 .logo-title span { color: var(--eco-green); }
-.logo-sub { font-size: 0.68rem; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
+.logo-sub { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
 
 .nav-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .nav-btn {
   border: 0; background: none; padding: 6px 4px; cursor: pointer;
-  color: var(--eco-blue); font-size: 0.88rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.03em;
+  color: var(--eco-blue); font-size: 0.88rem; font-weight: 700; text-transform: uppercase;
   border-bottom: 3px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
 }
-.nav-btn:hover { color: var(--eco-green); }
 .nav-btn.active { color: var(--eco-green); border-bottom-color: var(--eco-green); }
 
 .nav-actions { display: flex; align-items: center; gap: 12px; }
 .lang-switch { display: flex; gap: 4px; }
-.lang-btn {
-  padding: 4px 8px; border: 1px solid var(--border); border-radius: 4px;
-  background: #fff; font-size: 0.78rem; font-weight: 700; cursor: pointer;
-}
+.lang-btn { padding: 4px 8px; border: 1px solid var(--border); border-radius: 4px; background: #fff; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
 .lang-btn.active { background: var(--eco-dark); color: #fff; border-color: var(--eco-dark); }
 .btn-profile {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 16px; border-radius: 8px; text-decoration: none;
-  background: linear-gradient(135deg, #1d4ed8, #1e3a8a); color: #fff;
-  font-size: 0.8rem; font-weight: 700; line-height: 1.2; text-align: left;
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 8px;
+  text-decoration: none; background: linear-gradient(135deg, #1d4ed8, #1e3a8a); color: #fff;
+  font-size: 0.8rem; font-weight: 700; line-height: 1.2;
 }
-.btn-profile:hover { opacity: 0.92; }
 
-/* Slide animation */
-@keyframes fadeSlide {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .slide-view { animation: fadeSlide 0.25s ease; }
 
-/* Hero */
 .hero {
-  padding: 88px 24px; text-align: center; color: #fff;
-  background: linear-gradient(135deg, #0d3b2e, #1e4b99);
+  position: relative; overflow: hidden; padding: 80px 24px; text-align: center; color: #fff;
+  background: linear-gradient(125deg, rgba(13, 59, 46, 0.92), rgba(30, 75, 153, 0.88)), var(--hero-img) center/cover no-repeat;
 }
-.hero-tag {
-  display: inline-block; padding: 6px 14px; border-radius: 999px;
-  background: rgba(255,255,255,0.16); font-size: 0.85rem; font-weight: 600; margin-bottom: 16px;
-}
+.hero-tag { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
 .hero h1 { margin: 0 auto 14px; max-width: 820px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; }
-.hero p { margin: 0 auto 28px; max-width: 680px; opacity: 0.92; font-size: 1.06rem; }
-.hero-stats {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 14px; max-width: 860px; margin: 36px auto 0;
-}
-.stat-box {
-  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 10px; padding: 16px;
-}
+.hero p { margin: 0 auto 28px; max-width: 680px; opacity: 0.95; font-size: 1.06rem; }
+.hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; max-width: 860px; margin: 32px auto 0; }
+.stat-box { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24); border-radius: 10px; padding: 16px; }
 .stat-box strong { display: block; font-size: 1.55rem; color: #a7f3d0; }
 
-/* Sections */
-section { max-width: 1120px; margin: 0 auto; padding: 56px 24px; }
+section { max-width: 1120px; margin: 0 auto; padding: 52px 24px; }
 h2 { margin: 0 0 8px; font-size: 1.85rem; color: var(--eco-dark); }
-.section-sub { margin: 0 0 28px; color: var(--muted); max-width: 740px; }
+.section-sub { margin: 0 0 24px; color: var(--muted); max-width: 740px; }
+
+.about-banner {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center;
+  background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px;
+}
+.media-frame { position: relative; border-radius: 10px; overflow: hidden; background: #e6eef5; min-height: 220px; }
+.media-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-fallback {
+  display: none; position: inset 0; padding: 20px; text-align: center;
+  color: var(--eco-dark); font-size: 0.9rem; font-weight: 600;
+}
+.media-frame.is-broken .media-fallback { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 220px; }
 
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
 
-.card {
-  background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--eco-green);
-  border-radius: 12px; padding: 22px;
-}
+.card { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--eco-green); border-radius: 12px; padding: 20px; overflow: hidden; }
+.card-img { margin: -20px -20px 16px; height: 170px; background: #e6eef5; overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card h3 { margin: 0 0 8px; color: var(--eco-dark); }
-.badge {
-  display: inline-block; padding: 3px 10px; border-radius: 999px;
-  background: #e8f5e9; color: #1b5e20; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px;
-}
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #e8f5e9; color: #1b5e20; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
 
-/* Client mix bar */
 .bar-wrap { display: flex; height: 22px; border-radius: 999px; overflow: hidden; margin: 12px 0; }
 .bar-eu { width: 50%; background: #38bdf8; }
 .bar-jp { width: 30%; background: #f87171; }
 .bar-other { width: 20%; background: #bbf7d0; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.88rem; }
 
-/* Timeline */
-.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 20px; }
+.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
 .tl-item { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--eco-blue); border-radius: 8px; padding: 14px; }
-.tl-item strong { color: var(--eco-blue); font-size: 1.05rem; }
+.tl-item strong { color: var(--eco-blue); }
 
-/* Tabs & Table */
-.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-.tab-btn {
-  padding: 10px 18px; border: 1px solid var(--border); border-radius: 8px;
-  background: #fff; color: var(--text); font-weight: 700; cursor: pointer;
+.project-banner {
+  display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: center;
+  background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px;
 }
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.tab-btn { padding: 10px 18px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-weight: 700; cursor: pointer; }
 .tab-btn.active { background: var(--eco-dark); color: #fff; border-color: var(--eco-dark); }
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
 table { width: 100%; border-collapse: collapse; min-width: 600px; }
 th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.94rem; }
 th { background: #f0f4f8; color: var(--eco-dark); font-weight: 700; }
-tr:last-child td { border-bottom: 0; }
 
 footer { padding: 24px; text-align: center; background: #12202f; color: #cbd2d9; font-size: 0.92rem; }
 
 @media (max-width: 900px) {
   .topbar { flex-wrap: wrap; padding: 12px 16px; }
   .nav-menu { order: 3; width: 100%; justify-content: center; gap: 12px; }
+  .about-banner, .project-banner { grid-template-columns: 1fr; }
 }
 `;
+
+function SmartImage({ src, alt, className = "" }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className={`media-frame ${failed ? "is-broken" : ""} ${className}`}>
+      {!failed && <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />}
+      <div className="media-fallback">
+        <span>{alt}</span>
+        <small style={{ opacity: 0.75, marginTop: 4 }}>Thêm ảnh vào public/images/</small>
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   const [lang, setLang] = useState("vi");
@@ -300,9 +312,7 @@ export default function App() {
 
       <header className="topbar">
         <button type="button" className="logo" onClick={() => goToPage("home")}>
-          <span className="logo-title">
-            <span>Eco</span>Buy
-          </span>
+          <span className="logo-title"><span>Eco</span>Buy</span>
           <span className="logo-sub">Action first, Money later!</span>
         </button>
 
@@ -324,18 +334,9 @@ export default function App() {
             <button type="button" className={`lang-btn ${lang === "vi" ? "active" : ""}`} onClick={() => setLang("vi")}>VI</button>
             <button type="button" className={`lang-btn ${lang === "en" ? "active" : ""}`} onClick={() => setLang("en")}>EN</button>
           </div>
-          <a
-            href="/Ecobuy-Company-Profile.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-profile"
-          >
+          <a href="/Ecobuy-Company-Profile.pdf" target="_blank" rel="noopener noreferrer" className="btn-profile">
             <span>⬇</span>
-            <span>
-              {lang === "vi" ? "Tải về" : "Download"}
-              <br />
-              {lang === "vi" ? "HỒ SƠ NĂNG LỰC" : "COMPANY PROFILE"}
-            </span>
+            <span>{lang === "vi" ? "Tải về" : "Download"}<br />{lang === "vi" ? "HỒ SƠ NĂNG LỰC" : "COMPANY PROFILE"}</span>
           </a>
         </div>
       </header>
@@ -343,7 +344,7 @@ export default function App() {
       <main key={activePage} className="slide-view">
         {activePage === "home" && (
           <>
-            <div className="hero">
+            <div className="hero" style={{ "--hero-img": `url(${MEDIA.heroTeam})` }}>
               <span className="hero-tag">Thành lập từ 2017 • Action first, Money later!</span>
               <h1>Đồng hành cùng nhà đầu tư FDI tại Việt Nam</h1>
               <p>
@@ -360,30 +361,31 @@ export default function App() {
 
             <section>
               <h2>Về ECOBUY</h2>
-              <p className="section-sub">
-                Với gần một thập kỷ kinh nghiệm và phương châm đặt khách hàng làm trọng tâm, ECOBUY mang đến các giải pháp hiệu quả
-                giúp doanh nghiệp nước ngoài phát triển vững chắc tại thị trường Việt Nam.
-              </p>
+              <div className="about-banner">
+                <SmartImage src={MEDIA.projectMou} alt="Lễ ký kết & đồng hành cùng đối tác ECOBUY" />
+                <div>
+                  <h3 style={{ marginTop: 0, color: "var(--eco-dark)" }}>Gần một thập kỷ đồng hành FDI</h3>
+                  <p style={{ margin: 0, color: "var(--muted)" }}>
+                    Từ năm 2017, ECOBUY hỗ trợ các doanh nghiệp Nhật Bản, EU và khu vực khảo sát khu công nghiệp,
+                    thực hiện M&amp;A và quản lý triển khai hạ tầng sản xuất tại Việt Nam.
+                  </p>
+                </div>
+              </div>
 
               <div className="grid-2">
                 <div className="card">
                   <h3>Sứ mệnh (Mission)</h3>
-                  <p>
-                    Cung cấp giải pháp toàn diện về Tư vấn đầu tư, M&amp;A và Quản lý dự án, kết nối nhà đầu tư với các doanh nghiệp tiềm năng;
-                    tối ưu hiệu quả đầu tư và tạo giá trị bền vững cho khách hàng, đối tác.
-                  </p>
+                  <p>Cung cấp giải pháp toàn diện về Tư vấn đầu tư, M&amp;A và Quản lý dự án, kết nối nhà đầu tư với các doanh nghiệp tiềm năng.</p>
                 </div>
                 <div className="card">
                   <h3>Tầm nhìn (Vision)</h3>
-                  <p>
-                    Trở thành đơn vị Tư vấn đầu tư và M&amp;A hàng đầu tại Việt Nam, là đối tác chiến lược tin cậy của doanh nghiệp và nhà đầu tư quốc tế.
-                  </p>
+                  <p>Trở thành đơn vị Tư vấn đầu tư và M&amp;A hàng đầu tại Việt Nam, đối tác chiến lược tin cậy của nhà đầu tư quốc tế.</p>
                 </div>
               </div>
 
               <div className="card" style={{ marginTop: 20 }}>
                 <h3>Cơ cấu khách hàng FDI của ECOBUY</h3>
-                <div className="bar-wrap" aria-label="Cơ cấu khách hàng">
+                <div className="bar-wrap">
                   <div className="bar-eu" title="EU: 50%" />
                   <div className="bar-jp" title="Nhật Bản: 30%" />
                   <div className="bar-other" title="Khác: 20%" />
@@ -411,10 +413,13 @@ export default function App() {
         {activePage === "services" && (
           <section>
             <h2>Lĩnh vực &amp; Dịch vụ</h2>
-            <p className="section-sub">Ba trụ cột dịch vụ đồng hành từ giai đoạn khảo sát thị trường đến khi dự án đi vào vận hành.</p>
+            <p className="section-sub">Ba trụ cột dịch vụ đồng hành từ khảo sát thị trường đến vận hành dự án.</p>
             <div className="grid-3">
               {SERVICES.map((s) => (
                 <article className="card" key={s.id}>
+                  <div className="card-img">
+                    <SmartImage src={s.image} alt={s.caption} />
+                  </div>
                   <span className="badge">{s.badge}</span>
                   <h3>{s.title}</h3>
                   <ul style={{ paddingLeft: 18, margin: "8px 0 0" }}>
@@ -429,7 +434,7 @@ export default function App() {
         {activePage === "projects" && (
           <section>
             <h2>Dự án tiêu biểu</h2>
-            <p className="section-sub">Danh mục khách hàng và dự án thực tế được trích xuất trực tiếp từ Hồ sơ năng lực ECOBUY 2025.</p>
+            <p className="section-sub">Danh mục khách hàng và dự án từ Hồ sơ năng lực ECOBUY 2025.</p>
 
             <div className="tabs">
               {Object.entries(PROJECTS).map(([key, val]) => (
@@ -444,22 +449,23 @@ export default function App() {
               ))}
             </div>
 
-            <p style={{ margin: "0 0 12px", fontWeight: 700, color: "var(--eco-blue)" }}>
-              {currentProject.stat}
-            </p>
+            <div className="project-banner">
+              <SmartImage src={currentProject.banner} alt={currentProject.label} />
+              <div>
+                <span className="badge">{currentProject.stat}</span>
+                <h3 style={{ margin: "4px 0 6px", color: "var(--eco-dark)" }}>{currentProject.label}</h3>
+                <p style={{ margin: 0, color: "var(--muted)" }}>{currentProject.bannerNote}</p>
+              </div>
+            </div>
 
             <div className="table-wrap">
               <table>
                 <thead>
-                  <tr>
-                    {currentProject.columns.map((col) => <th key={col}>{col}</th>)}
-                  </tr>
+                  <tr>{currentProject.columns.map((col) => <th key={col}>{col}</th>)}</tr>
                 </thead>
                 <tbody>
                   {currentProject.rows.map((row) => (
-                    <tr key={row[0]}>
-                      {row.map((cell, idx) => <td key={idx}>{cell}</td>)}
-                    </tr>
+                    <tr key={row[0]}>{row.map((cell, idx) => <td key={idx}>{cell}</td>)}</tr>
                   ))}
                 </tbody>
               </table>
@@ -470,7 +476,15 @@ export default function App() {
         {activePage === "careers" && (
           <section>
             <h2>Thông tin tuyển dụng</h2>
-            <p className="section-sub">Gia nhập đội ngũ ECOBUY để làm việc trực tiếp cùng các nhà đầu tư Nhật Bản, EU và khu vực.</p>
+            <div className="about-banner">
+              <SmartImage src={MEDIA.careersBooth} alt="Đội ngũ ECOBUY tại sự kiện & triển lãm" />
+              <div>
+                <h3 style={{ marginTop: 0, color: "var(--eco-dark)" }}>Môi trường làm việc quốc tế</h3>
+                <p style={{ margin: 0, color: "var(--muted)" }}>
+                  Cơ hội làm việc trực tiếp cùng đối tác Nhật Bản, EU, Hàn Quốc và tham gia các dự án công nghiệp trọng điểm.
+                </p>
+              </div>
+            </div>
             <div className="grid-3">
               {CAREERS.map((job) => (
                 <div className="card" key={job.title}>
@@ -489,17 +503,13 @@ export default function App() {
         {activePage === "contact" && (
           <section>
             <h2>Liên hệ</h2>
-            <p className="section-sub">Kết nối trực tiếp với đúng bộ phận phụ trách tại ECOBUY (Website: ecobuy.com.vn).</p>
+            <p className="section-sub">Kết nối trực tiếp với bộ phận phụ trách tại ECOBUY (ecobuy.com.vn).</p>
             <div className="grid-3">
               {CONTACTS.map((c) => (
                 <div className="card" key={c.email}>
                   <h3 style={{ fontSize: "1.05rem" }}>{c.role}</h3>
-                  <p style={{ margin: "6px 0" }}>
-                    <strong>Email:</strong> <a href={`mailto:${c.email}`}>{c.email}</a>
-                  </p>
-                  <p style={{ margin: "6px 0" }}>
-                    <strong>Điện thoại:</strong> <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}>{c.phone}</a>
-                  </p>
+                  <p style={{ margin: "6px 0" }}><strong>Email:</strong> <a href={`mailto:${c.email}`}>{c.email}</a></p>
+                  <p style={{ margin: "6px 0" }}><strong>Điện thoại:</strong> <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}>{c.phone}</a></p>
                 </div>
               ))}
             </div>

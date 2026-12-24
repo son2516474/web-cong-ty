@@ -529,7 +529,7 @@ export default function App() {
               {CONTACTS.map((c) => (
                 <div className="card" key={c.email}>
                   <h3 style={{ fontSize: "1.05rem" }}>{c.role}</h3>
-                  <p style={{ margin: "6px 0" }}><strong>Email:</strong> <a href={`mailto:${c.email}`}>{c.email}</a></p>
+                  <p style={{ margin: "6px 0" }}><strong>Emai l:</strong> <a href={`mailto:${c.email}`}>{c.email}</a></p>
                   <p style={{ margin: "6px 0" }}><strong>Điện thoại:</strong> <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}>{c.phone}</a></p>
                 </div>
               ))}

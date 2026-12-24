@@ -233,7 +233,7 @@ h2 { margin: 0 0 8px; font-size: 1.85rem; color: var(--eco-dark); }
 .media-frame { position: relative; border-radius: 10px; overflow: hidden; background: #e6eef5; height: 230px; }
 .media-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
 .media-fallback {
-  display: none; position: inset 0; padding: 20px; text-align: center;
+  display: none; position: absolute; inset: 0; padding: 20px; text-align: center;
   color: var(--eco-dark); font-size: 0.9rem; font-weight: 600;
 }
 .media-frame.is-broken .media-fallback { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 230px; }
@@ -474,11 +474,19 @@ export default function App() {
             <div className="table-wrap">
               <table>
                 <thead>
-                  <tr>{currentProject.columns.map((col) => <th key={col}>{col}</th>)}</tr>
+                  <tr>
+                    {currentProject.columns.map((col) => (
+                      <th key={col}>{col}</th>
+                    ))}
+                  </tr>
                 </thead>
                 <tbody>
                   {currentProject.rows.map((row) => (
-                    <tr key={row[0]}>{row.map((cell, idx) => <td key={idx}>{cell}</td>)}</tr>
+                    <tr key={`${activeTab}-${row[0]}`}>
+                      {row.map((cell, idx) => (
+                        <td key={`${activeTab}-${row[0]}-${currentProject.columns[idx]}`}>{cell}</td>
+                      ))}
+                    </tr>
                   ))}
                 </tbody>
               </table>

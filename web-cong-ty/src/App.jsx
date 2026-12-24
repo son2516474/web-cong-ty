@@ -153,10 +153,11 @@ const css = `
   --bg-soft: #f5f9f6;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); line-height: 1.6; background: #fff; }
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
 
-/* Header giống mẫu */
+/* Header */
 .topbar {
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -164,17 +165,21 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, san
   background: #fff;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
-.logo { display: flex; flex-direction: column; text-decoration: none; line-height: 1.1; }
+.logo { display: flex; flex-direction: column; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; line-height: 1.1; }
 .logo-title { font-size: 1.5rem; font-weight: 900; letter-spacing: 0.02em; color: var(--eco-dark); }
 .logo-title span { color: var(--eco-green); }
 .logo-sub { font-size: 0.68rem; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
 
-.nav-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
-.nav-menu a {
-  text-decoration: none; color: var(--eco-blue);
-  font-size: 0.88rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+.nav-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.nav-btn {
+  border: 0; background: none; padding: 6px 4px; cursor: pointer;
+  color: var(--eco-blue); font-size: 0.88rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
 }
-.nav-menu a:hover { color: var(--eco-green); }
+.nav-btn:hover { color: var(--eco-green); }
+.nav-btn.active { color: var(--eco-green); border-bottom-color: var(--eco-green); }
 
 .nav-actions { display: flex; align-items: center; gap: 12px; }
 .lang-switch { display: flex; gap: 4px; }
@@ -190,6 +195,13 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, san
   font-size: 0.8rem; font-weight: 700; line-height: 1.2; text-align: left;
 }
 .btn-profile:hover { opacity: 0.92; }
+
+/* Slide animation */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide-view { animation: fadeSlide 0.25s ease; }
 
 /* Hero */
 .hero {
@@ -213,9 +225,7 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, san
 .stat-box strong { display: block; font-size: 1.55rem; color: #a7f3d0; }
 
 /* Sections */
-section { max-width: 1120px; margin: 0 auto; padding: 64px 24px; scroll-margin-top: 76px; }
-section.alt { max-width: 100%; background: var(--bg-soft); }
-section.alt > .inner { max-width: 1120px; margin: 0 auto; }
+section { max-width: 1120px; margin: 0 auto; padding: 56px 24px; }
 h2 { margin: 0 0 8px; font-size: 1.85rem; color: var(--eco-dark); }
 .section-sub { margin: 0 0 28px; color: var(--muted); max-width: 740px; }
 
@@ -244,7 +254,7 @@ h2 { margin: 0 0 8px; font-size: 1.85rem; color: var(--eco-dark); }
 .tl-item { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--eco-blue); border-radius: 8px; padding: 14px; }
 .tl-item strong { color: var(--eco-blue); font-size: 1.05rem; }
 
-/* Tabs & Table for projects */
+/* Tabs & Table */
 .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 .tab-btn {
   padding: 10px 18px; border: 1px solid var(--border); border-radius: 8px;
@@ -257,39 +267,56 @@ th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--bo
 th { background: #f0f4f8; color: var(--eco-dark); font-weight: 700; }
 tr:last-child td { border-bottom: 0; }
 
-/* Footer */
-footer { padding: 28px 24px; text-align: center; background: #12202f; color: #cbd2d9; font-size: 0.92rem; }
+footer { padding: 24px; text-align: center; background: #12202f; color: #cbd2d9; font-size: 0.92rem; }
 
 @media (max-width: 900px) {
   .topbar { flex-wrap: wrap; padding: 12px 16px; }
-  .nav-menu { order: 3; width: 100%; justify-content: center; gap: 14px; }
+  .nav-menu { order: 3; width: 100%; justify-content: center; gap: 12px; }
 }
 `;
 
 export default function App() {
   const [lang, setLang] = useState("vi");
+  const [activePage, setActivePage] = useState("home");
   const [activeTab, setActiveTab] = useState("ic");
   const currentProject = PROJECTS[activeTab];
 
+  const navItems = [
+    { id: "home", vi: "Trang chủ", en: "Home" },
+    { id: "services", vi: "Dịch vụ", en: "Services" },
+    { id: "projects", vi: "Dự án", en: "Projects" },
+    { id: "careers", vi: "Tuyển dụng", en: "Careers" },
+    { id: "contact", vi: "Liên hệ", en: "Contact" },
+  ];
+
+  const goToPage = (pageId) => {
+    setActivePage(pageId);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <>
+    <div className="app-shell">
       <style>{css}</style>
 
-      {/* HEADER THEO MẪU */}
       <header className="topbar">
-        <a href="#home" className="logo">
+        <button type="button" className="logo" onClick={() => goToPage("home")}>
           <span className="logo-title">
             <span>Eco</span>Buy
           </span>
           <span className="logo-sub">Action first, Money later!</span>
-        </a>
+        </button>
 
         <nav className="nav-menu" aria-label="Điều hướng chính">
-          <a href="#home">{lang === "vi" ? "Trang chủ" : "Home"}</a>
-          <a href="#dich-vu">{lang === "vi" ? "Dịch vụ" : "Services"}</a>
-          <a href="#du-an">{lang === "vi" ? "Dự án" : "Projects"}</a>
-          <a href="#tuyen-dung">{lang === "vi" ? "Tuyển dụng" : "Careers"}</a>
-          <a href="#lien-he">{lang === "vi" ? "Liên hệ" : "Contact"}</a>
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`nav-btn ${activePage === item.id ? "active" : ""}`}
+              onClick={() => goToPage(item.id)}
+            >
+              {lang === "vi" ? item.vi : item.en}
+            </button>
+          ))}
         </nav>
 
         <div className="nav-actions">
@@ -313,171 +340,176 @@ export default function App() {
         </div>
       </header>
 
-      {/* HOME - GIỚI THIỆU CHI TIẾT VỀ CÔNG TY */}
-      <div id="home" className="hero">
-        <span className="hero-tag">Thành lập từ 2017 • Action first, Money later!</span>
-        <h1>Đồng hành cùng nhà đầu tư FDI tại Việt Nam</h1>
-        <p>
-          ECOBUY cung cấp 3 nhóm dịch vụ cốt lõi gồm Tư vấn đầu tư, Mua bán &amp; Sáp nhập (M&amp;A) và Quản lý dự án,
-          tập trung hỗ trợ doanh nghiệp trong lĩnh vực công nghiệp và sản xuất.
-        </p>
-        <div className="hero-stats">
-          <div className="stat-box"><strong>1 Giờ</strong>Phản hồi yêu cầu</div>
-          <div className="stat-box"><strong>2 Ngày</strong>Gửi đề xuất (Proposal)</div>
-          <div className="stat-box"><strong>3 W/M/Y</strong>Giải quyết yêu cầu</div>
-          <div className="stat-box"><strong>170+</strong>Dự án &amp; thương vụ</div>
-        </div>
-      </div>
-
-      <section>
-        <h2>Về ECOBUY</h2>
-        <p className="section-sub">
-          Với gần một thập kỷ kinh nghiệm và phương châm đặt khách hàng làm trọng tâm, ECOBUY mang đến các giải pháp hiệu quả
-          giúp doanh nghiệp nước ngoài phát triển vững chắc tại thị trường Việt Nam.
-        </p>
-
-        <div className="grid-2">
-          <div className="card">
-            <h3>Sứ mệnh (Mission)</h3>
-            <p>
-              Cung cấp giải pháp toàn diện về Tư vấn đầu tư, M&amp;A và Quản lý dự án, kết nối nhà đầu tư với các doanh nghiệp tiềm năng;
-              tối ưu hiệu quả đầu tư và tạo giá trị bền vững cho khách hàng, đối tác.
-            </p>
-          </div>
-          <div className="card">
-            <h3>Tầm nhìn (Vision)</h3>
-            <p>
-              Trở thành đơn vị Tư vấn đầu tư và M&amp;A hàng đầu tại Việt Nam, là đối tác chiến lược tin cậy của doanh nghiệp và nhà đầu tư quốc tế.
-            </p>
-          </div>
-        </div>
-
-        <div className="card" style={{ marginTop: 20 }}>
-          <h3>Cơ cấu khách hàng FDI của ECOBUY</h3>
-          <div className="bar-wrap" aria-label="Cơ cấu khách hàng">
-            <div className="bar-eu" title="EU: 50%" />
-            <div className="bar-jp" title="Nhật Bản: 30%" />
-            <div className="bar-other" title="Khác: 20%" />
-          </div>
-          <div className="legend">
-            <span><strong>● EU:</strong> 50%</span>
-            <span><strong>● Nhật Bản:</strong> 30%</span>
-            <span><strong>● Khác:</strong> 20%</span>
-          </div>
-        </div>
-
-        <h3 style={{ marginTop: 32, marginBottom: 4, color: "var(--eco-dark)" }}>Lịch sử hình thành &amp; phát triển (2017 – 2025)</h3>
-        <div className="timeline">
-          {HISTORY.map((h) => (
-            <div className="tl-item" key={h.year}>
-              <strong>{h.year}</strong>
-              <p style={{ margin: "4px 0 0", fontSize: "0.9rem" }}>{h.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* DỊCH VỤ */}
-      <section id="dich-vu" className="alt">
-        <div className="inner">
-          <h2>Lĩnh vực &amp; Dịch vụ</h2>
-          <p className="section-sub">Ba trụ cột dịch vụ đồng hành từ giai đoạn khảo sát thị trường đến khi dự án đi vào vận hành.</p>
-          <div className="grid-3">
-            {SERVICES.map((s) => (
-              <article className="card" key={s.id}>
-                <span className="badge">{s.badge}</span>
-                <h3>{s.title}</h3>
-                <ul style={{ paddingLeft: 18, margin: "8px 0 0" }}>
-                  {s.items.map((item) => <li key={item} style={{ marginBottom: 6 }}>{item}</li>)}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* DỰ ÁN */}
-      <section id="du-an">
-        <h2>Dự án tiêu biểu</h2>
-        <p className="section-sub">Danh mục khách hàng và dự án thực tế được trích xuất trực tiếp từ Hồ sơ năng lực ECOBUY 2025.</p>
-
-        <div className="tabs">
-          {Object.entries(PROJECTS).map(([key, val]) => (
-            <button
-              key={key}
-              type="button"
-              className={`tab-btn ${activeTab === key ? "active" : ""}`}
-              onClick={() => setActiveTab(key)}
-            >
-              {val.label}
-            </button>
-          ))}
-        </div>
-
-        <p style={{ margin: "0 0 12px", fontWeight: 700, color: "var(--eco-blue)" }}>
-          {currentProject.stat}
-        </p>
-
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                {currentProject.columns.map((col) => <th key={col}>{col}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {currentProject.rows.map((row) => (
-                <tr key={row[0]}>
-                  {row.map((cell, idx) => <td key={idx}>{cell}</td>)}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* TUYỂN DỤNG */}
-      <section id="tuyen-dung" className="alt">
-        <div className="inner">
-          <h2>Thông tin tuyển dụng</h2>
-          <p className="section-sub">Gia nhập đội ngũ ECOBUY để làm việc trực tiếp cùng các nhà đầu tư Nhật Bản, EU và khu vực.</p>
-          <div className="grid-3">
-            {CAREERS.map((job) => (
-              <div className="card" key={job.title}>
-                <span className="badge">{job.type}</span>
-                <h3>{job.title}</h3>
-                <p style={{ margin: "8px 0 12px", fontSize: "0.94rem" }}>{job.desc}</p>
-                <a href="mailto:info@ecobuy.com.vn" style={{ color: "var(--eco-blue)", fontWeight: 700, textDecoration: "none" }}>
-                  Gửi CV ứng tuyển →
-                </a>
+      <main key={activePage} className="slide-view">
+        {activePage === "home" && (
+          <>
+            <div className="hero">
+              <span className="hero-tag">Thành lập từ 2017 • Action first, Money later!</span>
+              <h1>Đồng hành cùng nhà đầu tư FDI tại Việt Nam</h1>
+              <p>
+                ECOBUY cung cấp 3 nhóm dịch vụ cốt lõi gồm Tư vấn đầu tư, Mua bán &amp; Sáp nhập (M&amp;A) và Quản lý dự án,
+                tập trung hỗ trợ doanh nghiệp trong lĩnh vực công nghiệp và sản xuất.
+              </p>
+              <div className="hero-stats">
+                <div className="stat-box"><strong>1 Giờ</strong>Phản hồi yêu cầu</div>
+                <div className="stat-box"><strong>2 Ngày</strong>Gửi đề xuất (Proposal)</div>
+                <div className="stat-box"><strong>3 W/M/Y</strong>Giải quyết yêu cầu</div>
+                <div className="stat-box"><strong>170+</strong>Dự án &amp; thương vụ</div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* LIÊN HỆ */}
-      <section id="lien-he">
-        <h2>Liên hệ</h2>
-        <p className="section-sub">Kết nối trực tiếp với đúng bộ phận phụ trách tại ECOBUY (Website: ecobuy.com.vn).</p>
-        <div className="grid-3">
-          {CONTACTS.map((c) => (
-            <div className="card" key={c.email}>
-              <h3 style={{ fontSize: "1.05rem" }}>{c.role}</h3>
-              <p style={{ margin: "6px 0" }}>
-                <strong>Email:</strong> <a href={`mailto:${c.email}`}>{c.email}</a>
-              </p>
-              <p style={{ margin: "6px 0" }}>
-                <strong>Điện thoại:</strong> <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}>{c.phone}</a>
-              </p>
             </div>
-          ))}
-        </div>
-      </section>
+
+            <section>
+              <h2>Về ECOBUY</h2>
+              <p className="section-sub">
+                Với gần một thập kỷ kinh nghiệm và phương châm đặt khách hàng làm trọng tâm, ECOBUY mang đến các giải pháp hiệu quả
+                giúp doanh nghiệp nước ngoài phát triển vững chắc tại thị trường Việt Nam.
+              </p>
+
+              <div className="grid-2">
+                <div className="card">
+                  <h3>Sứ mệnh (Mission)</h3>
+                  <p>
+                    Cung cấp giải pháp toàn diện về Tư vấn đầu tư, M&amp;A và Quản lý dự án, kết nối nhà đầu tư với các doanh nghiệp tiềm năng;
+                    tối ưu hiệu quả đầu tư và tạo giá trị bền vững cho khách hàng, đối tác.
+                  </p>
+                </div>
+                <div className="card">
+                  <h3>Tầm nhìn (Vision)</h3>
+                  <p>
+                    Trở thành đơn vị Tư vấn đầu tư và M&amp;A hàng đầu tại Việt Nam, là đối tác chiến lược tin cậy của doanh nghiệp và nhà đầu tư quốc tế.
+                  </p>
+                </div>
+              </div>
+
+              <div className="card" style={{ marginTop: 20 }}>
+                <h3>Cơ cấu khách hàng FDI của ECOBUY</h3>
+                <div className="bar-wrap" aria-label="Cơ cấu khách hàng">
+                  <div className="bar-eu" title="EU: 50%" />
+                  <div className="bar-jp" title="Nhật Bản: 30%" />
+                  <div className="bar-other" title="Khác: 20%" />
+                </div>
+                <div className="legend">
+                  <span><strong>● EU:</strong> 50%</span>
+                  <span><strong>● Nhật Bản:</strong> 30%</span>
+                  <span><strong>● Khác:</strong> 20%</span>
+                </div>
+              </div>
+
+              <h3 style={{ marginTop: 32, marginBottom: 4, color: "var(--eco-dark)" }}>Lịch sử hình thành &amp; phát triển (2017 – 2025)</h3>
+              <div className="timeline">
+                {HISTORY.map((h) => (
+                  <div className="tl-item" key={h.year}>
+                    <strong>{h.year}</strong>
+                    <p style={{ margin: "4px 0 0", fontSize: "0.9rem" }}>{h.text}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+
+        {activePage === "services" && (
+          <section>
+            <h2>Lĩnh vực &amp; Dịch vụ</h2>
+            <p className="section-sub">Ba trụ cột dịch vụ đồng hành từ giai đoạn khảo sát thị trường đến khi dự án đi vào vận hành.</p>
+            <div className="grid-3">
+              {SERVICES.map((s) => (
+                <article className="card" key={s.id}>
+                  <span className="badge">{s.badge}</span>
+                  <h3>{s.title}</h3>
+                  <ul style={{ paddingLeft: 18, margin: "8px 0 0" }}>
+                    {s.items.map((item) => <li key={item} style={{ marginBottom: 6 }}>{item}</li>)}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {activePage === "projects" && (
+          <section>
+            <h2>Dự án tiêu biểu</h2>
+            <p className="section-sub">Danh mục khách hàng và dự án thực tế được trích xuất trực tiếp từ Hồ sơ năng lực ECOBUY 2025.</p>
+
+            <div className="tabs">
+              {Object.entries(PROJECTS).map(([key, val]) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`tab-btn ${activeTab === key ? "active" : ""}`}
+                  onClick={() => setActiveTab(key)}
+                >
+                  {val.label}
+                </button>
+              ))}
+            </div>
+
+            <p style={{ margin: "0 0 12px", fontWeight: 700, color: "var(--eco-blue)" }}>
+              {currentProject.stat}
+            </p>
+
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    {currentProject.columns.map((col) => <th key={col}>{col}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {currentProject.rows.map((row) => (
+                    <tr key={row[0]}>
+                      {row.map((cell, idx) => <td key={idx}>{cell}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {activePage === "careers" && (
+          <section>
+            <h2>Thông tin tuyển dụng</h2>
+            <p className="section-sub">Gia nhập đội ngũ ECOBUY để làm việc trực tiếp cùng các nhà đầu tư Nhật Bản, EU và khu vực.</p>
+            <div className="grid-3">
+              {CAREERS.map((job) => (
+                <div className="card" key={job.title}>
+                  <span className="badge">{job.type}</span>
+                  <h3>{job.title}</h3>
+                  <p style={{ margin: "8px 0 12px", fontSize: "0.94rem" }}>{job.desc}</p>
+                  <a href="mailto:info@ecobuy.com.vn" style={{ color: "var(--eco-blue)", fontWeight: 700, textDecoration: "none" }}>
+                    Gửi CV ứng tuyển →
+                  </a>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {activePage === "contact" && (
+          <section>
+            <h2>Liên hệ</h2>
+            <p className="section-sub">Kết nối trực tiếp với đúng bộ phận phụ trách tại ECOBUY (Website: ecobuy.com.vn).</p>
+            <div className="grid-3">
+              {CONTACTS.map((c) => (
+                <div className="card" key={c.email}>
+                  <h3 style={{ fontSize: "1.05rem" }}>{c.role}</h3>
+                  <p style={{ margin: "6px 0" }}>
+                    <strong>Email:</strong> <a href={`mailto:${c.email}`}>{c.email}</a>
+                  </p>
+                  <p style={{ margin: "6px 0" }}>
+                    <strong>Điện thoại:</strong> <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}>{c.phone}</a>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
 
       <footer>
         © {new Date().getFullYear()} ECOBUY Business and Service Co., Ltd. • Action first, Money later!
       </footer>
-    </>
+    </div>
   );
 }

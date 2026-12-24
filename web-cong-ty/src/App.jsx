@@ -1,10 +1,14 @@
 import { useState } from "react";
 
 const MEDIA = {
-  heroTeam: "/images/hero-team.jpg",
-  servicePm: "/images/service-pm.jpg",
-  projectMou: "/images/project-mou.jpg",
-  careersBooth: "/images/careers-booth.jpg",
+  logo: "/images/logo-ecobuy.jpg",
+  heroTeam: "/images/team-booth.jpg",
+  heroWorkshop: "/images/hero-workshop.jpg",
+  aboutMou: "/images/mou-signing.jpg",
+  serviceIc: "/images/meeting-online.jpg",
+  serviceMa: "/images/mou-signing.jpg",
+  servicePm: "/images/site-inspection.jpg",
+  careersSite: "/images/building-renovation.jpg",
 };
 
 const HISTORY = [
@@ -23,8 +27,8 @@ const SERVICES = [
     id: "ic",
     title: "Tư vấn đầu tư (Investment Consulting)",
     badge: "> 100 dự án hoàn thành",
-    image: MEDIA.heroTeam,
-    caption: "Khảo sát KCN, kết nối doanh nghiệp & hỗ trợ FDI",
+    image: MEDIA.serviceIc,
+    caption: "Kết nối đối tác, khảo sát thị trường & hỗ trợ FDI",
     items: [
       "Hỗ trợ thành lập công ty, nhà máy, văn phòng",
       "Tổ chức & đón tiếp các đoàn khảo sát đầu tư (Investment Tours)",
@@ -38,8 +42,8 @@ const SERVICES = [
     id: "ma",
     title: "Mua bán & sáp nhập (M&A)",
     badge: "> 20 thương vụ hoàn thành",
-    image: MEDIA.projectMou,
-    caption: "Thẩm định, đàm phán & ký kết hợp tác FDI",
+    image: MEDIA.serviceMa,
+    caption: "Thẩm định, đàm phán & ký kết thỏa thuận hợp tác",
     items: [
       "Tư vấn các dự án mua bán công ty, nhà xưởng, đất và kho bãi",
       "Tìm kiếm, đánh giá và xác minh ứng viên M&A tiềm năng",
@@ -66,7 +70,7 @@ const PROJECTS = {
   ic: {
     label: "Tư vấn đầu tư",
     stat: "100+ dự án đã thực hiện",
-    banner: MEDIA.heroTeam,
+    banner: MEDIA.heroWorkshop,
     bannerNote: "Hỗ trợ khảo sát đầu tư, kết nối đối tác Nhật Bản, EU, Hàn Quốc và khu vực.",
     columns: ["STT", "Khách hàng / Tổ chức", "Quốc gia", "Lĩnh vực"],
     rows: [
@@ -93,7 +97,7 @@ const PROJECTS = {
   ma: {
     label: "Mua bán & Sáp nhập (M&A)",
     stat: "20+ thương vụ đã chốt",
-    banner: MEDIA.projectMou,
+    banner: MEDIA.serviceMa,
     bannerNote: "Đồng hành từ sàng lọc mục tiêu, rà soát hợp đồng đến lễ ký kết.",
     columns: ["STT", "Bên mua", "Bên bán", "Lĩnh vực"],
     rows: [
@@ -181,10 +185,10 @@ main { flex: 1; }
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 10px 28px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
-.logo { display: flex; flex-direction: column; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; line-height: 1.1; }
-.logo-title { font-size: 1.5rem; font-weight: 900; color: var(--eco-dark); }
-.logo-title span { color: var(--eco-green); }
-.logo-sub { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+.logo { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; cursor: pointer; text-align: left; }
+.logo-img { height: 40px; width: auto; object-fit: contain; display: block; }
+.logo-fallback { font-size: 1.45rem; font-weight: 900; color: var(--eco-dark); }
+.logo-fallback span { color: var(--eco-green); }
 
 .nav-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .nav-btn {
@@ -209,7 +213,7 @@ main { flex: 1; }
 
 .hero {
   position: relative; overflow: hidden; padding: 80px 24px; text-align: center; color: #fff;
-  background: linear-gradient(125deg, rgba(13, 59, 46, 0.92), rgba(30, 75, 153, 0.88)), var(--hero-img) center/cover no-repeat;
+  background: linear-gradient(125deg, rgba(13, 59, 46, 0.9), rgba(30, 75, 153, 0.86)), var(--hero-img) center top/cover no-repeat;
 }
 .hero-tag { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
 .hero h1 { margin: 0 auto 14px; max-width: 820px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; }
@@ -226,20 +230,20 @@ h2 { margin: 0 0 8px; font-size: 1.85rem; color: var(--eco-dark); }
   display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center;
   background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px;
 }
-.media-frame { position: relative; border-radius: 10px; overflow: hidden; background: #e6eef5; min-height: 220px; }
-.media-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-frame { position: relative; border-radius: 10px; overflow: hidden; background: #e6eef5; height: 230px; }
+.media-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
 .media-fallback {
   display: none; position: inset 0; padding: 20px; text-align: center;
   color: var(--eco-dark); font-size: 0.9rem; font-weight: 600;
 }
-.media-frame.is-broken .media-fallback { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 220px; }
+.media-frame.is-broken .media-fallback { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 230px; }
 
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
 
 .card { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--eco-green); border-radius: 12px; padding: 20px; overflow: hidden; }
-.card-img { margin: -20px -20px 16px; height: 170px; background: #e6eef5; overflow: hidden; }
-.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-img { margin: -20px -20px 16px; height: 180px; background: #e6eef5; overflow: hidden; }
+.card-img .media-frame { height: 100%; border-radius: 0; }
 .card h3 { margin: 0 0 8px; color: var(--eco-dark); }
 .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #e8f5e9; color: #1b5e20; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
 
@@ -254,7 +258,7 @@ h2 { margin: 0 0 8px; font-size: 1.85rem; color: var(--eco-dark); }
 .tl-item strong { color: var(--eco-blue); }
 
 .project-banner {
-  display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: center;
+  display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: center;
   background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 18px;
 }
 .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
@@ -281,7 +285,7 @@ function SmartImage({ src, alt, className = "" }) {
       {!failed && <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />}
       <div className="media-fallback">
         <span>{alt}</span>
-        <small style={{ opacity: 0.75, marginTop: 4 }}>Thêm ảnh vào public/images/</small>
+        <small style={{ opacity: 0.75, marginTop: 4 }}>Chưa có file tại {src}</small>
       </div>
     </div>
   );
@@ -291,6 +295,7 @@ export default function App() {
   const [lang, setLang] = useState("vi");
   const [activePage, setActivePage] = useState("home");
   const [activeTab, setActiveTab] = useState("ic");
+  const [logoBroken, setLogoBroken] = useState(false);
   const currentProject = PROJECTS[activeTab];
 
   const navItems = [
@@ -312,8 +317,16 @@ export default function App() {
 
       <header className="topbar">
         <button type="button" className="logo" onClick={() => goToPage("home")}>
-          <span className="logo-title"><span>Eco</span>Buy</span>
-          <span className="logo-sub">Action first, Money later!</span>
+          {!logoBroken ? (
+            <img
+              src={MEDIA.logo}
+              alt="EcoBuy - Action first, Money later!"
+              className="logo-img"
+              onError={() => setLogoBroken(true)}
+            />
+          ) : (
+            <span className="logo-fallback"><span>Eco</span>Buy</span>
+          )}
         </button>
 
         <nav className="nav-menu" aria-label="Điều hướng chính">
@@ -362,7 +375,7 @@ export default function App() {
             <section>
               <h2>Về ECOBUY</h2>
               <div className="about-banner">
-                <SmartImage src={MEDIA.projectMou} alt="Lễ ký kết & đồng hành cùng đối tác ECOBUY" />
+                <SmartImage src={MEDIA.aboutMou} alt="Lễ ký kết & đồng hành cùng đối tác ECOBUY" />
                 <div>
                   <h3 style={{ marginTop: 0, color: "var(--eco-dark)" }}>Gần một thập kỷ đồng hành FDI</h3>
                   <p style={{ margin: 0, color: "var(--muted)" }}>
@@ -477,7 +490,7 @@ export default function App() {
           <section>
             <h2>Thông tin tuyển dụng</h2>
             <div className="about-banner">
-              <SmartImage src={MEDIA.careersBooth} alt="Đội ngũ ECOBUY tại sự kiện & triển lãm" />
+              <SmartImage src={MEDIA.careersSite} alt="Giám sát & thi công dự án thực tế cùng ECOBUY" />
               <div>
                 <h3 style={{ marginTop: 0, color: "var(--eco-dark)" }}>Môi trường làm việc quốc tế</h3>
                 <p style={{ margin: 0, color: "var(--muted)" }}>

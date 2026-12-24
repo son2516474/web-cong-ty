@@ -27,7 +27,7 @@ export default function App() {
       <nav>
         <b>ECOBUY</b>
         <div>
-          <a href="#gioi-thieu">Giới thiệu</a>
+          <a href="#gioi-thieu">Giới  thiệu</a>
           <a href="#dich-vu">Dịch vụ</a>
           <a href="#lien-he">Liên hệ</a>
         </div>

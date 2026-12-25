@@ -557,34 +557,35 @@ const css = `
   --hec-forest: #136f63;
   --hec-dark: #1c2b28;
   --hec-text: #22302d;
-  --hec-muted: #5a6c68;
+  --hec-muted: #526460;
   --hec-border: #dce7e3;
   --hec-soft: #f5f8f7;
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--hec-text); background: #fff; line-height: 1.6; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--hec-text); background: #fff; font-size: 16px; line-height: 1.65; }
 .hec-shell { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 
+/* Header gọn chiều cao như mẫu image_58d14d, bỏ hộp nổi thừa */
 .hec-header { position: sticky; top: 0; z-index: 60; width: 100%; background: #fff; border-bottom: 1px solid var(--hec-border); box-shadow: 0 2px 8px rgba(19, 111, 99, 0.06); }
-.hec-header-inner { max-width: 1360px; margin: 0 auto; padding: 8px 20px; min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.hec-brand { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; cursor: pointer; flex-shrink: 0; }
-.hec-brand img { height: 44px; width: auto; object-fit: contain; display: block; }
+.hec-header-inner { max-width: 1380px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.hec-brand { display: flex; align-items: center; border: 0; background: none; padding: 0; cursor: pointer; flex-shrink: 0; }
+.hec-brand img { height: 48px; width: auto; object-fit: contain; display: block; }
 
-.hec-nav { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; margin-left: auto; }
-.hec-nav-item { position: relative; flex-shrink: 0; }
-.hec-nav-btn { border: 0; background: none; padding: 10px 10px; font-size: 0.88rem; font-weight: 700; color: var(--hec-dark); text-transform: uppercase; letter-spacing: 0.02em; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: color 0.18s ease, border-color 0.18s ease; }
+.hec-nav { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; height: 100%; }
+.hec-nav-item { position: relative; flex-shrink: 0; height: 100%; display: flex; align-items: center; }
+.hec-nav-btn { border: 0; background: transparent; padding: 0 14px; height: 100%; font-size: 0.94rem; font-weight: 700; color: var(--hec-dark); text-transform: uppercase; letter-spacing: 0.03em; cursor: pointer; border-bottom: 3px solid transparent; border-top: 3px solid transparent; white-space: nowrap; transition: color 0.18s ease, border-color 0.18s ease; }
 .hec-nav-btn.active, .hec-nav-btn:hover { color: var(--hec-green); border-bottom-color: var(--hec-green-bright); }
 
 .hec-dropdown {
-  position: absolute; top: 100%; left: 0; min-width: 245px;
+  position: absolute; top: 100%; left: 0; min-width: 260px;
   background: #fff; border: 1px solid var(--hec-border); border-top: 3px solid var(--hec-forest);
-  box-shadow: 0 10px 24px rgba(28, 43, 40, 0.1); z-index: 80;
+  box-shadow: 0 12px 26px rgba(28, 43, 40, 0.12); z-index: 80;
   opacity: 0; transform: translateY(6px); pointer-events: none; visibility: hidden;
   transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
 }
 .hec-dropdown.open { opacity: 1; transform: translateY(0); pointer-events: auto; visibility: visible; }
-.hec-dropdown button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #edf3f1; background: none; padding: 10px 14px; font-size: 0.86rem; color: var(--hec-dark); cursor: pointer; }
+.hec-dropdown button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #edf3f1; background: none; padding: 12px 16px; font-size: 0.92rem; color: var(--hec-dark); cursor: pointer; }
 .hec-dropdown button:last-child { border-bottom: 0; }
 .hec-dropdown button:hover { background: var(--hec-soft); color: var(--hec-green); }
 
@@ -592,106 +593,113 @@ main { flex: 1; }
 
 .hec-lang-wrap { position: relative; }
 .hec-lang-trigger {
-  display: inline-flex; align-items: center; gap: 5px;
+  display: inline-flex; align-items: center; gap: 6px;
   border: 1px solid var(--hec-border); background: #fff; border-radius: 7px;
-  padding: 6px 10px; font-size: 1.2rem; line-height: 1; cursor: pointer;
+  padding: 7px 12px; font-size: 1.25rem; line-height: 1; cursor: pointer;
   transition: border-color 0.16s ease, background 0.16s ease;
 }
 .hec-lang-trigger:hover { border-color: var(--hec-green); background: var(--hec-soft); }
-.hec-lang-caret { font-size: 0.68rem; color: var(--hec-muted); }
+.hec-lang-caret { font-size: 0.72rem; color: var(--hec-muted); }
 .hec-lang-menu {
-  position: absolute; top: calc(100% + 4px); right: 0;
+  position: absolute; top: calc(100% + 6px); right: 0;
   display: flex; flex-direction: column; gap: 4px; padding: 6px;
   background: #fff; border: 1px solid var(--hec-border); border-top: 3px solid var(--hec-forest);
-  border-radius: 8px; box-shadow: 0 10px 22px rgba(28, 43, 40, 0.12); z-index: 90;
+  border-radius: 8px; box-shadow: 0 12px 24px rgba(28, 43, 40, 0.14); z-index: 90;
   opacity: 0; transform: translateY(6px); pointer-events: none; visibility: hidden;
   transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
 }
 .hec-lang-menu.open { opacity: 1; transform: translateY(0); pointer-events: auto; visibility: visible; }
 .hec-lang-option {
   border: 1px solid transparent; background: none; border-radius: 6px;
-  padding: 6px 10px; font-size: 1.25rem; line-height: 1; cursor: pointer;
+  padding: 7px 12px; font-size: 1.3rem; line-height: 1; cursor: pointer;
   transition: background 0.15s ease, transform 0.15s ease;
 }
 .hec-lang-option:hover { background: var(--hec-soft); transform: scale(1.06); }
 .hec-lang-option.active { background: var(--hec-soft); border-color: var(--hec-green); }
 
-.hec-burger { display: none; border: 1px solid var(--hec-border); background: #fff; border-radius: 6px; padding: 7px 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+.hec-burger { display: none; border: 1px solid var(--hec-border); background: #fff; border-radius: 6px; padding: 8px 14px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
 
+/* Banner ngang tầm trung lấy cảm hứng từ mẫu */
 .hec-banner {
   position: relative; width: 100vw; max-width: 100%; margin-left: calc(50% - 50vw);
-  color: #fff; padding: 24px 20px; min-height: 118px; display: flex; align-items: center;
-  background: linear-gradient(90deg, rgba(19, 111, 99, 0.9) 38%, rgba(47, 138, 112, 0.72) 100%), var(--banner-img) center/cover no-repeat;
+  color: #fff; padding: 34px 24px; min-height: 152px; display: flex; align-items: center;
+  background: linear-gradient(90deg, rgba(19, 111, 99, 0.92) 40%, rgba(47, 138, 112, 0.72) 100%), var(--banner-img) center/cover no-repeat;
 }
-.hec-banner-inner { width: 100%; max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-.hec-banner h1 { margin: 0 0 4px; font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.2; }
-.hec-slogan { font-size: 0.92rem; font-weight: 700; color: #e6f7f2; text-transform: uppercase; }
-.hec-breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.88rem; color: #e6f7f2; }
+.hec-banner-inner { width: 100%; max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.hec-banner h1 { margin: 0 0 6px; font-size: clamp(1.95rem, 3.2vw, 2.65rem); line-height: 1.15; letter-spacing: -0.01em; }
+.hec-slogan { font-size: 1rem; font-weight: 800; color: #e6f7f2; text-transform: uppercase; letter-spacing: 0.04em; }
+.hec-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.98rem; color: #e6f7f2; }
 .hec-breadcrumb button { border: 0; background: none; color: #fff; text-decoration: underline; cursor: pointer; padding: 0; font-size: inherit; }
 
-.hec-services-stage { background: var(--hec-soft); color: var(--hec-text); padding: 44px 20px; border-top: 1px solid var(--hec-border); border-bottom: 1px solid var(--hec-border); }
-.hec-services-inner { max-width: 1120px; margin: 0 auto; }
-.hec-services-stage .hec-section-head h2 { color: var(--hec-forest); }
-.hec-service-tile { background: #fff; border: 1px solid var(--hec-border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-.hec-service-tile-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-.hec-service-tile h3 { margin: 0; font-size: 1.12rem; color: var(--hec-forest); }
-.hec-service-tile p { margin: 0; font-size: 0.92rem; color: var(--hec-muted); line-height: 1.55; }
+/* Tăng kích thước các khối & chữ để trang đầy đặn, không trống */
+.hec-services-stage { background: var(--hec-soft); color: var(--hec-text); padding: 64px 24px; border-top: 1px solid var(--hec-border); border-bottom: 1px solid var(--hec-border); }
+.hec-services-inner { max-width: 1240px; margin: 0 auto; }
+.hec-services-stage .hec-section-head h2 { color: var(--hec-forest); font-size: 1.85rem; }
+.hec-service-tile { background: #fff; border: 1px solid var(--hec-border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(28, 43, 40, 0.04); }
+.hec-service-tile-body { padding: 24px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.hec-service-tile h3 { margin: 0; font-size: 1.32rem; color: var(--hec-forest); }
+.hec-service-tile p { margin: 0; font-size: 1rem; color: var(--hec-muted); line-height: 1.65; }
 
-.hec-container { max-width: 1120px; margin: 0 auto; padding: 44px 20px; }
-.hec-section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; }
-.hec-section-head h2 { margin: 0; color: var(--hec-forest); }
+.hec-container { max-width: 1240px; margin: 0 auto; padding: 64px 24px; }
+.hec-section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 14px; margin: 0 0 28px; }
+.hec-section-head h2 { margin: 0; color: var(--hec-forest); font-size: 1.85rem; }
 
-.hec-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.hec-card { border: 1px solid var(--hec-border); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
-.hec-card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-.hec-card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--hec-forest); }
+.hec-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+.hec-card { border: 1px solid var(--hec-border); border-radius: 14px; overflow: hidden; background: #fff; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(28, 43, 40, 0.04); }
+.hec-card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.hec-card h3 { margin: 0 0 10px; font-size: 1.28rem; color: var(--hec-forest); }
+.hec-card p { font-size: 1rem; line-height: 1.65; }
 
-.hec-slider { border: 1px solid var(--hec-border); border-radius: 12px; overflow: hidden; background: #fff; }
-.hec-slide-grid { display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch; }
-.hec-slide-content { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-.hec-slider-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: var(--hec-soft); border-top: 1px solid var(--hec-border); flex-wrap: wrap; }
-.hec-dots { display: flex; gap: 6px; flex-wrap: wrap; }
-.hec-dot { width: 10px; height: 10px; border-radius: 999px; border: 0; background: #cbd5e1; cursor: pointer; padding: 0; }
-.hec-dot.active { width: 24px; background: var(--hec-green); }
+.hec-slider { border: 1px solid var(--hec-border); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 6px 22px rgba(28, 43, 40, 0.05); }
+.hec-slide-grid { display: grid; grid-template-columns: 1.2fr 1fr; align-items: stretch; }
+.hec-slide-content { padding: 34px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.hec-slide-content h3 { font-size: 1.65rem !important; }
+.hec-slide-content p { font-size: 1.04rem; }
+.hec-slider-controls { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 24px; background: var(--hec-soft); border-top: 1px solid var(--hec-border); flex-wrap: wrap; }
+.hec-dots { display: flex; gap: 8px; flex-wrap: wrap; }
+.hec-dot { width: 11px; height: 11px; border-radius: 999px; border: 0; background: #cbd5e1; cursor: pointer; padding: 0; }
+.hec-dot.active { width: 28px; background: var(--hec-green); }
 
-.hec-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--hec-border); padding-bottom: 12px; }
-.hec-tab { border: 1px solid var(--hec-border); background: #fff; color: var(--hec-dark); padding: 8px 14px; border-radius: 7px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+.hec-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; border-bottom: 1px solid var(--hec-border); padding-bottom: 14px; }
+.hec-tab { border: 1px solid var(--hec-border); background: #fff; color: var(--hec-dark); padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 0.96rem; cursor: pointer; }
 .hec-tab.active { background: var(--hec-green); color: #fff; border-color: var(--hec-green); }
 
 .hec-media { position: relative; background: #eef4f2; overflow: hidden; }
 .hec-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hec-media-note { display: none; position: absolute; inset: 0; padding: 14px; text-align: center; font-size: 0.82rem; color: var(--hec-dark); }
+.hec-media-note { display: none; position: absolute; inset: 0; padding: 16px; text-align: center; font-size: 0.88rem; color: var(--hec-dark); }
 .hec-media.broken .hec-media-note { display: flex; flex-direction: column; justify-content: center; align-items: center; }
 
-.hec-table-wrap { overflow-x: auto; border: 1px solid var(--hec-border); border-radius: 12px; }
-table { width: 100%; border-collapse: collapse; min-width: 660px; }
-th, td { padding: 12px 14px; border-bottom: 1px solid var(--hec-border); text-align: left; font-size: 0.92rem; }
+.hec-table-wrap { overflow-x: auto; border: 1px solid var(--hec-border); border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; min-width: 680px; }
+th, td { padding: 15px 18px; border-bottom: 1px solid var(--hec-border); text-align: left; font-size: 1rem; }
 th { background: var(--hec-soft); color: var(--hec-forest); font-weight: 700; }
 
-.hec-btn-accent { display: inline-block; padding: 9px 16px; border-radius: 7px; background: var(--hec-green); color: #fff; text-decoration: none; font-weight: 700; border: 0; cursor: pointer; font-size: 0.88rem; }
+.hec-btn-accent { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--hec-green); color: #fff; text-decoration: none; font-weight: 700; border: 0; cursor: pointer; font-size: 0.98rem; }
 .hec-btn-accent:hover { background: var(--hec-forest); }
 
-.hec-footer { background: var(--hec-dark); color: #d4e0dd; padding: 38px 20px 22px; font-size: 0.88rem; }
-.hec-footer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
-.hec-footer h4 { margin: 0 0 10px; color: #fff; font-size: 0.96rem; }
+.hec-footer { background: var(--hec-dark); color: #d4e0dd; padding: 52px 24px 28px; font-size: 0.98rem; }
+.hec-footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+.hec-footer h4 { margin: 0 0 14px; color: #fff; font-size: 1.08rem; }
 .hec-footer ul { list-style: none; padding: 0; margin: 0; }
-.hec-footer li { margin-bottom: 6px; }
+.hec-footer li { margin-bottom: 9px; }
 .hec-footer button { border: 0; background: none; color: #d4e0dd; padding: 0; cursor: pointer; text-align: left; font-size: inherit; }
 .hec-footer button:hover { color: #a7f3d0; text-decoration: underline; }
-.hec-copy { max-width: 1120px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); text-align: center; font-size: 0.82rem; }
+.hec-copy { max-width: 1240px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.14); text-align: center; font-size: 0.9rem; }
 
 @media (max-width: 1120px) {
+  .hec-header-inner { height: auto; min-height: 64px; flex-wrap: wrap; padding: 10px 18px; }
   .hec-burger { display: inline-block; }
-  .hec-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 8px; order: 4; margin-left: 0; gap: 2px; }
+  .hec-nav { display: none; width: 100%; height: auto; flex-direction: column; align-items: stretch; padding-top: 8px; order: 4; gap: 2px; }
   .hec-nav.open { display: flex; }
-  .hec-header-inner { flex-wrap: wrap; }
+  .hec-nav-item { height: auto; display: block; }
+  .hec-nav-btn { width: 100%; text-align: left; height: auto; padding: 12px 10px; border-bottom: 1px solid #edf3f1; border-top: 0; }
   .hec-dropdown { position: static; opacity: 1; visibility: visible; transform: none; pointer-events: auto; display: none; box-shadow: none; border-top: 0; padding-left: 12px; }
   .hec-dropdown.open { display: block; }
   .hec-grid-2, .hec-slide-grid { grid-template-columns: 1fr; }
 }
 `;
 
-function SafeMedia({ src, alt, height = 220 }) {
+function SafeMedia({ src, alt, height = 280 }) {
   const [broken, setBroken] = useState(false);
   return (
     <div className={`hec-media ${broken ? "broken" : ""}`} style={{ height }}>
@@ -944,11 +952,11 @@ export default function App() {
                 <div className="hec-grid-2">
                   {SERVICES.map((srv) => (
                     <article key={srv.id} className="hec-service-tile">
-                      <SafeMedia src={srv.banner} alt={srv.i18n[lang].title} height={225} />
+                      <SafeMedia src={srv.banner} alt={srv.i18n[lang].title} height={280} />
                       <div className="hec-service-tile-body">
                         <div>
                           <h3>{srv.i18n[lang].title}</h3>
-                          <p style={{ marginTop: 6 }}>{srv.i18n[lang].summary}</p>
+                          <p style={{ marginTop: 8 }}>{srv.i18n[lang].summary}</p>
                         </div>
                         <button
                           type="button"
@@ -975,16 +983,16 @@ export default function App() {
 
               <div className="hec-slider">
                 <div className="hec-slide-grid">
-                  <SafeMedia src={activeSlide.image} alt={activeSlide.client} height={320} />
+                  <SafeMedia src={activeSlide.image} alt={activeSlide.client} height={400} />
                   <div className="hec-slide-content">
                     <div>
-                      <div style={{ fontSize: "0.84rem", fontWeight: 700, color: "var(--hec-green)" }}>
+                      <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--hec-green)" }}>
                         {slideIndex + 1} / {PROJECTS.length} • {activeSlide.nation[lang]}
                       </div>
-                      <h3 style={{ margin: "6px 0 8px", fontSize: "1.35rem", color: "var(--hec-forest)" }}>
+                      <h3 style={{ margin: "8px 0 12px", color: "var(--hec-forest)" }}>
                         {activeSlide.client}
                       </h3>
-                      <p style={{ margin: "0 0 6px" }}>
+                      <p style={{ margin: "0 0 10px" }}>
                         <strong>{t.scopeLabel}:</strong> {activeSlide.scope[lang]}
                       </p>
                       <p style={{ margin: 0, color: "var(--hec-muted)" }}>
@@ -1003,7 +1011,7 @@ export default function App() {
                 </div>
 
                 <div className="hec-slider-controls">
-                  <div style={{ display: "flex", gap: 8 }}>
+                  <div style={{ display: "flex", gap: 10 }}>
                     <button
                       type="button"
                       className="hec-tab"
@@ -1042,14 +1050,14 @@ export default function App() {
           <div className="hec-container">
             <div id="overview" className="hec-grid-2">
               <div className="hec-card">
-                <SafeMedia src={MEDIA.roofInspection} alt={t.aboutTitle} height={240} />
+                <SafeMedia src={MEDIA.roofInspection} alt={t.aboutTitle} height={300} />
                 <div className="hec-card-body">
                   <h3>{t.aboutTitle}</h3>
                   <p style={{ margin: 0 }}>{t.aboutBody}</p>
                 </div>
               </div>
               <div id="values" className="hec-card">
-                <SafeMedia src={MEDIA.aboutFactoryWalk} alt={t.valuesTitle} height={240} />
+                <SafeMedia src={MEDIA.aboutFactoryWalk} alt={t.valuesTitle} height={300} />
                 <div className="hec-card-body">
                   <h3>{t.valuesTitle}</h3>
                   <p style={{ margin: 0 }}>{t.valuesBody}</p>
@@ -1077,7 +1085,7 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="hec-card" style={{ marginBottom: 24 }}>
+              <div className="hec-card" style={{ marginBottom: 28 }}>
                 <div className="hec-card-body">
                   <h3>
                     {activeService.i18n[lang].title} ({activeService.i18n[lang].enTitle})
@@ -1089,7 +1097,7 @@ export default function App() {
               <div className="hec-grid-2">
                 {activeService.i18n[lang].subs.map((subTitle, i) => (
                   <article key={subTitle} className="hec-service-tile">
-                    <SafeMedia src={activeService.subImages[i]} alt={subTitle} height={210} />
+                    <SafeMedia src={activeService.subImages[i]} alt={subTitle} height={260} />
                     <div className="hec-service-tile-body">
                       <h3>{subTitle}</h3>
                     </div>
@@ -1104,14 +1112,14 @@ export default function App() {
           <div className="hec-container">
             <div id="pending" className="hec-grid-2">
               <div className="hec-card">
-                <SafeMedia src={MEDIA.designBinhXuyen} alt="1/500" height={240} />
+                <SafeMedia src={MEDIA.designBinhXuyen} alt="1/500" height={300} />
                 <div className="hec-card-body">
                   <h3>1/500 &amp; Shop Drawing</h3>
                   <p style={{ margin: 0 }}>{SERVICES[1].i18n[lang].summary}</p>
                 </div>
               </div>
               <div className="hec-card">
-                <SafeMedia src={MEDIA.designOneDreamCad} alt={t.pendingTitle} height={240} />
+                <SafeMedia src={MEDIA.designOneDreamCad} alt={t.pendingTitle} height={300} />
                 <div className="hec-card-body">
                   <h3>{t.pendingTitle}</h3>
                   <p style={{ margin: 0 }}>{t.valuesBody}</p>
@@ -1178,7 +1186,7 @@ export default function App() {
           <div className="hec-container">
             <div className="hec-grid-2">
               <div className="hec-card">
-                <SafeMedia src={MEDIA.contactSite} alt={t.contact} height={220} />
+                <SafeMedia src={MEDIA.contactSite} alt={t.contact} height={280} />
                 <div className="hec-card-body">
                   <h3>{t.contact}</h3>
                   <p><strong>{t.contactPerson}:</strong> Mr. Nguyen Duc Hiep</p>

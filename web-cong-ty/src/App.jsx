@@ -36,11 +36,7 @@ const I18N = {
     services: "Lĩnh vực hoạt động",
     capacity: "Năng lực công ty",
     projects: "Dự án",
-    news: "Tin tức",
-    careers: "Tuyển dụng",
     contact: "Liên hệ",
-    downloadTop: "Tải về",
-    downloadSub: "HỒ SƠ NĂNG LỰC",
     slogan: "Build right! • Hồ sơ năng lực 2026",
     focusTitle: "Lĩnh vực hoạt động trọng tâm",
     allServices: "Xem tất cả lĩnh vực",
@@ -62,9 +58,6 @@ const I18N = {
     valuesBody:
       "Thi công đúng kỹ thuật, hạn chế gián đoạn vận hành, kiểm soát bản vẽ & bàn giao. Địa chỉ trụ sở, mã số thuế và chứng chỉ năng lực chờ cập nhật từ hồ sơ pháp lý.",
     pendingTitle: "Hạng mục hồ sơ cần bổ sung",
-    newsBody:
-      "Chưa có bài viết trong hồ sơ PDF 2026. Có thể bổ sung bản tin nghiệm thu và bàn giao tại đây.",
-    careersBody: "Chưa có vị trí mở trong tài liệu đính kèm. Gửi CV về",
     contactPerson: "Người phụ trách",
     phoneLabel: "Điện thoại",
     emailLabel: "Email",
@@ -87,11 +80,7 @@ const I18N = {
     services: "Our Services",
     capacity: "Capabilities",
     projects: "Projects",
-    news: "News",
-    careers: "Careers",
     contact: "Contact",
-    downloadTop: "Download",
-    downloadSub: "COMPANY PROFILE",
     slogan: "Build right! • Company Profile 2026",
     focusTitle: "Our Services",
     allServices: "All services",
@@ -113,9 +102,6 @@ const I18N = {
     valuesBody:
       "Right-first-time engineering, minimal downtime, and disciplined drawing/handover control. Registered address, tax ID, and certificates are pending official profile updates.",
     pendingTitle: "Pending Profile Documentation",
-    newsBody:
-      "No news articles are included in the 2026 PDF profile yet. Project milestones can be added here.",
-    careersBody: "No open roles are listed in the attached profile. Send your CV to",
     contactPerson: "Contact Person",
     phoneLabel: "Phone",
     emailLabel: "Email",
@@ -138,11 +124,7 @@ const I18N = {
     services: "事業内容",
     capacity: "会社能力",
     projects: "実績・案件",
-    news: "ニュース",
-    careers: "採用情報",
     contact: "お問い合わせ",
-    downloadTop: "ダウンロード",
-    downloadSub: "会社案内 2026",
     slogan: "Build right! • Company Profile 2026",
     focusTitle: "主要事業分野",
     allServices: "すべての分野を見る",
@@ -164,8 +146,6 @@ const I18N = {
     valuesBody:
       "確かな技術施工、稼働停止の最小化、図面・引き渡し管理を重視。所在地・税番・認証情報は公式資料の反映待ちです。",
     pendingTitle: "追加予定の資料項目",
-    newsBody: "2026年PDF資料にはニュース記事がありません。完了報告などを今後掲載できます。",
-    careersBody: "現在掲載中の募集要項はありません。履歴書は以下へお送りください：",
     contactPerson: "担当者",
     phoneLabel: "電話",
     emailLabel: "メール",
@@ -187,11 +167,7 @@ const I18N = {
     services: "Attività",
     capacity: "Competenze",
     projects: "Progetti",
-    news: "Notizie",
-    careers: "Lavora con noi",
     contact: "Contatti",
-    downloadTop: "Scarica",
-    downloadSub: "PROFILO AZIENDALE",
     slogan: "Build right! • Company Profile 2026",
     focusTitle: "Aree di attività principali",
     allServices: "Tutte le attività",
@@ -213,9 +189,6 @@ const I18N = {
     valuesBody:
       "Esecuzione a regola d'arte, fermo impianto ridotto al minimo e controllo disegni/consegna. Sede legale, P.IVA e certificazioni in attesa di aggiornamento.",
     pendingTitle: "Documentazione da integrare",
-    newsBody:
-      "Nessuna news presente nel PDF 2026. Gli aggiornamenti di cantiere potranno essere inseriti qui.",
-    careersBody: "Nessuna posizione aperta nel profilo allegato. Invia il CV a",
     contactPerson: "Referente",
     phoneLabel: "Telefono",
     emailLabel: "Email",
@@ -594,13 +567,13 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, san
 main { flex: 1; }
 
 .hec-header { position: sticky; top: 0; z-index: 60; width: 100%; background: #fff; border-bottom: 1px solid var(--hec-border); box-shadow: 0 2px 8px rgba(19, 111, 99, 0.06); }
-.hec-header-inner { max-width: 1360px; margin: 0 auto; padding: 4px 16px; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.hec-brand { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; cursor: pointer; flex-shrink: 0; }
-.hec-brand img { height: 32px; width: auto; object-fit: contain; display: block; }
+.hec-header-inner { max-width: 1360px; margin: 0 auto; padding: 8px 20px; min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.hec-brand { display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; cursor: pointer; flex-shrink: 0; }
+.hec-brand img { height: 44px; width: auto; object-fit: contain; display: block; }
 
-.hec-nav { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; }
+.hec-nav { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; margin-left: auto; }
 .hec-nav-item { position: relative; flex-shrink: 0; }
-.hec-nav-btn { border: 0; background: none; padding: 8px 7px; font-size: 0.8rem; font-weight: 700; color: var(--hec-dark); text-transform: uppercase; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: color 0.18s ease, border-color 0.18s ease; }
+.hec-nav-btn { border: 0; background: none; padding: 10px 10px; font-size: 0.88rem; font-weight: 700; color: var(--hec-dark); text-transform: uppercase; letter-spacing: 0.02em; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: color 0.18s ease, border-color 0.18s ease; }
 .hec-nav-btn.active, .hec-nav-btn:hover { color: var(--hec-green); border-bottom-color: var(--hec-green-bright); }
 
 .hec-dropdown {
@@ -611,7 +584,7 @@ main { flex: 1; }
   transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
 }
 .hec-dropdown.open { opacity: 1; transform: translateY(0); pointer-events: auto; visibility: visible; }
-.hec-dropdown button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #edf3f1; background: none; padding: 10px 14px; font-size: 0.84rem; color: var(--hec-dark); cursor: pointer; }
+.hec-dropdown button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #edf3f1; background: none; padding: 10px 14px; font-size: 0.86rem; color: var(--hec-dark); cursor: pointer; }
 .hec-dropdown button:last-child { border-bottom: 0; }
 .hec-dropdown button:hover { background: var(--hec-soft); color: var(--hec-green); }
 
@@ -619,13 +592,13 @@ main { flex: 1; }
 
 .hec-lang-wrap { position: relative; }
 .hec-lang-trigger {
-  display: inline-flex; align-items: center; gap: 4px;
+  display: inline-flex; align-items: center; gap: 5px;
   border: 1px solid var(--hec-border); background: #fff; border-radius: 7px;
-  padding: 5px 8px; font-size: 1.15rem; line-height: 1; cursor: pointer;
+  padding: 6px 10px; font-size: 1.2rem; line-height: 1; cursor: pointer;
   transition: border-color 0.16s ease, background 0.16s ease;
 }
 .hec-lang-trigger:hover { border-color: var(--hec-green); background: var(--hec-soft); }
-.hec-lang-caret { font-size: 0.65rem; color: var(--hec-muted); }
+.hec-lang-caret { font-size: 0.68rem; color: var(--hec-muted); }
 .hec-lang-menu {
   position: absolute; top: calc(100% + 4px); right: 0;
   display: flex; flex-direction: column; gap: 4px; padding: 6px;
@@ -643,10 +616,7 @@ main { flex: 1; }
 .hec-lang-option:hover { background: var(--hec-soft); transform: scale(1.06); }
 .hec-lang-option.active { background: var(--hec-soft); border-color: var(--hec-green); }
 
-.hec-pdf-btn { display: inline-flex; flex-direction: column; justify-content: center; padding: 5px 12px; border-radius: 7px; background: linear-gradient(135deg, var(--hec-forest), var(--hec-green)); color: #fff; text-decoration: none; line-height: 1.15; white-space: nowrap; }
-.hec-pdf-btn span:first-child { font-size: 0.7rem; opacity: 0.92; }
-.hec-pdf-btn span:last-child { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.3px; }
-.hec-burger { display: none; border: 1px solid var(--hec-border); background: #fff; border-radius: 6px; padding: 7px 11px; font-weight: 700; cursor: pointer; }
+.hec-burger { display: none; border: 1px solid var(--hec-border); background: #fff; border-radius: 6px; padding: 7px 12px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
 
 .hec-banner {
   position: relative; width: 100vw; max-width: 100%; margin-left: calc(50% - 50vw);
@@ -659,7 +629,6 @@ main { flex: 1; }
 .hec-breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.88rem; color: #e6f7f2; }
 .hec-breadcrumb button { border: 0; background: none; color: #fff; text-decoration: underline; cursor: pointer; padding: 0; font-size: inherit; }
 
-/* Nền trắng/xám nhạt & thẻ trắng viền mảnh đồng bộ phần Giới thiệu */
 .hec-services-stage { background: var(--hec-soft); color: var(--hec-text); padding: 44px 20px; border-top: 1px solid var(--hec-border); border-bottom: 1px solid var(--hec-border); }
 .hec-services-inner { max-width: 1120px; margin: 0 auto; }
 .hec-services-stage .hec-section-head h2 { color: var(--hec-forest); }
@@ -713,7 +682,7 @@ th { background: var(--hec-soft); color: var(--hec-forest); font-weight: 700; }
 
 @media (max-width: 1120px) {
   .hec-burger { display: inline-block; }
-  .hec-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 8px; order: 4; }
+  .hec-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 8px; order: 4; margin-left: 0; gap: 2px; }
   .hec-nav.open { display: flex; }
   .hec-header-inner { flex-wrap: wrap; }
   .hec-dropdown { position: static; opacity: 1; visibility: visible; transform: none; pointer-events: auto; display: none; box-shadow: none; border-top: 0; padding-left: 12px; }
@@ -783,8 +752,6 @@ export default function App() {
           { label: t.designFilter, page: "projects", filter: "design" },
         ],
       },
-      { id: "news", label: t.news, children: [] },
-      { id: "careers", label: t.careers, children: [] },
       { id: "contact", label: t.contact, children: [] },
     ],
     [lang, t],
@@ -838,10 +805,8 @@ export default function App() {
     services: { title: t.services, crumb: t.services, img: activeService.banner },
     capacity: { title: t.capacity, crumb: t.capacity, img: MEDIA.designBinhXuyen },
     projects: { title: t.featuredProjects, crumb: t.projects, img: MEDIA.projectBestFour },
-    news: { title: t.news, crumb: t.news, img: MEDIA.designMinghuiRight },
-    careers: { title: t.careers, crumb: t.careers, img: MEDIA.designOneDream3d },
     contact: { title: t.contact, crumb: t.contact, img: MEDIA.contactSite },
-  }[page];
+  }[page] || { title: "HIEP E&C – Build right!", crumb: t.home, img: MEDIA.heroBuilding };
 
   return (
     <div className="hec-shell">
@@ -942,16 +907,6 @@ export default function App() {
                 ))}
               </div>
             </div>
-
-            <a
-              href={MEDIA.profilePdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hec-pdf-btn"
-            >
-              <span>{t.downloadTop}</span>
-              <span>{t.downloadSub}</span>
-            </a>
           </div>
         </div>
       </header>
@@ -1215,31 +1170,6 @@ export default function App() {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </div>
-        )}
-
-        {page === "news" && (
-          <div className="hec-container">
-            <div className="hec-card">
-              <div className="hec-card-body">
-                <h3>{t.news}</h3>
-                <p style={{ margin: 0, color: "var(--hec-muted)" }}>{t.newsBody}</p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {page === "careers" && (
-          <div className="hec-container">
-            <div className="hec-card">
-              <div className="hec-card-body">
-                <h3>{t.careers}</h3>
-                <p style={{ margin: 0, color: "var(--hec-muted)" }}>
-                  {t.careersBody}{" "}
-                  <a href="mailto:nguyenhiep.ec@gmail.com">nguyenhiep.ec@gmail.com</a>.
-                </p>
-              </div>
             </div>
           </div>
         )}

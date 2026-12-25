@@ -566,15 +566,15 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, san
 .hec-shell { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 
-/* Header gọn chiều cao như mẫu image_58d14d, bỏ hộp nổi thừa */
-.hec-header { position: sticky; top: 0; z-index: 60; width: 100%; background: #fff; border-bottom: 1px solid var(--hec-border); box-shadow: 0 2px 8px rgba(19, 111, 99, 0.06); }
-.hec-header-inner { max-width: 1380px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.hec-brand { display: flex; align-items: center; border: 0; background: none; padding: 0; cursor: pointer; flex-shrink: 0; }
-.hec-brand img { height: 48px; width: auto; object-fit: contain; display: block; }
+/* Header 84px (1.5x của 56px), logo 54px (1.5x của 36px) */
+.hec-header { position: sticky; top: 0; z-index: 60; width: 100%; background: #fff; border-bottom: 1px solid var(--hec-border); box-shadow: 0 2px 6px rgba(19, 111, 99, 0.06); padding: 0; margin: 0; min-height: 0; }
+.hec-header-inner { max-width: 1380px; margin: 0 auto; padding: 0 24px; height: 84px; min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.hec-brand { height: 100%; display: flex; align-items: center; border: 0; background: none; padding: 0; cursor: pointer; flex-shrink: 0; }
+.hec-brand img { height: 54px; width: auto; object-fit: contain; display: block; }
 
-.hec-nav { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; height: 100%; }
+.hec-nav { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; height: 100%; background: transparent; box-shadow: none; border: 0; padding: 0; margin: 0; }
 .hec-nav-item { position: relative; flex-shrink: 0; height: 100%; display: flex; align-items: center; }
-.hec-nav-btn { border: 0; background: transparent; padding: 0 14px; height: 100%; font-size: 0.94rem; font-weight: 700; color: var(--hec-dark); text-transform: uppercase; letter-spacing: 0.03em; cursor: pointer; border-bottom: 3px solid transparent; border-top: 3px solid transparent; white-space: nowrap; transition: color 0.18s ease, border-color 0.18s ease; }
+.hec-nav-btn { border: 0; background: transparent; padding: 0 12px; height: 100%; font-size: 0.92rem; font-weight: 700; line-height: 1; color: var(--hec-dark); text-transform: uppercase; letter-spacing: 0.03em; cursor: pointer; border-bottom: 3px solid transparent; border-top: 3px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; transition: color 0.18s ease, border-color 0.18s ease; }
 .hec-nav-btn.active, .hec-nav-btn:hover { color: var(--hec-green); border-bottom-color: var(--hec-green-bright); }
 
 .hec-dropdown {
@@ -595,7 +595,7 @@ main { flex: 1; }
 .hec-lang-trigger {
   display: inline-flex; align-items: center; gap: 6px;
   border: 1px solid var(--hec-border); background: #fff; border-radius: 7px;
-  padding: 7px 12px; font-size: 1.25rem; line-height: 1; cursor: pointer;
+  padding: 6px 12px; font-size: 1.2rem; line-height: 1; cursor: pointer;
   transition: border-color 0.16s ease, background 0.16s ease;
 }
 .hec-lang-trigger:hover { border-color: var(--hec-green); background: var(--hec-soft); }
@@ -619,7 +619,6 @@ main { flex: 1; }
 
 .hec-burger { display: none; border: 1px solid var(--hec-border); background: #fff; border-radius: 6px; padding: 8px 14px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
 
-/* Banner ngang tầm trung lấy cảm hứng từ mẫu */
 .hec-banner {
   position: relative; width: 100vw; max-width: 100%; margin-left: calc(50% - 50vw);
   color: #fff; padding: 34px 24px; min-height: 152px; display: flex; align-items: center;
@@ -631,7 +630,6 @@ main { flex: 1; }
 .hec-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.98rem; color: #e6f7f2; }
 .hec-breadcrumb button { border: 0; background: none; color: #fff; text-decoration: underline; cursor: pointer; padding: 0; font-size: inherit; }
 
-/* Tăng kích thước các khối & chữ để trang đầy đặn, không trống */
 .hec-services-stage { background: var(--hec-soft); color: var(--hec-text); padding: 64px 24px; border-top: 1px solid var(--hec-border); border-bottom: 1px solid var(--hec-border); }
 .hec-services-inner { max-width: 1240px; margin: 0 auto; }
 .hec-services-stage .hec-section-head h2 { color: var(--hec-forest); font-size: 1.85rem; }
@@ -687,7 +685,7 @@ th { background: var(--hec-soft); color: var(--hec-forest); font-weight: 700; }
 .hec-copy { max-width: 1240px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.14); text-align: center; font-size: 0.9rem; }
 
 @media (max-width: 1120px) {
-  .hec-header-inner { height: auto; min-height: 64px; flex-wrap: wrap; padding: 10px 18px; }
+  .hec-header-inner { height: auto; min-height: 84px; flex-wrap: wrap; padding: 10px 18px; }
   .hec-burger { display: inline-block; }
   .hec-nav { display: none; width: 100%; height: auto; flex-direction: column; align-items: stretch; padding-top: 8px; order: 4; gap: 2px; }
   .hec-nav.open { display: flex; }

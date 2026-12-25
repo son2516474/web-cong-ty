@@ -55,8 +55,6 @@ const I18N = {
     allFilter: "Tất cả (8)",
     renoFilter: "Kiểm định & Cải tạo (5)",
     designFilter: "Thiết kế (3)",
-    ctaTitle: "Liên hệ với chúng tôi!",
-    ctaBtn: "Yêu cầu tư vấn",
     aboutTitle: "Hiep E&C Construction Joint Stock Company",
     aboutBody:
       "Thành lập năm 2024, tập trung vào bảo trì nhà xưởng, cải tạo M&E & điều hòa, cải tạo – fit-out nhà xưởng và thiết kế xây dựng.",
@@ -108,8 +106,6 @@ const I18N = {
     allFilter: "All (8)",
     renoFilter: "Inspection & Renovation (5)",
     designFilter: "Design (3)",
-    ctaTitle: "Contact us!",
-    ctaBtn: "Request consultation",
     aboutTitle: "Hiep E&C Construction Joint Stock Company",
     aboutBody:
       "Established in 2024, focusing on factory maintenance, M&E & AC retrofitting, factory renovation & fit-out, and construction design.",
@@ -161,8 +157,6 @@ const I18N = {
     allFilter: "すべて (8)",
     renoFilter: "点検・改修 (5)",
     designFilter: "設計 (3)",
-    ctaTitle: "お気軽にお問い合わせください",
-    ctaBtn: "相談を依頼する",
     aboutTitle: "Hiep E&C Construction Joint Stock Company",
     aboutBody:
       "2024年設立。工場メンテナンス、M&E・空調改修、工場改装・内装フィットアウト、建築設計を手掛けています。",
@@ -212,8 +206,6 @@ const I18N = {
     allFilter: "Tutti (8)",
     renoFilter: "Ispezione e Ristrutturazione (5)",
     designFilter: "Progettazione (3)",
-    ctaTitle: "Contattaci!",
-    ctaBtn: "Richiedi consulenza",
     aboutTitle: "Hiep E&C Construction Joint Stock Company",
     aboutBody:
       "Fondata nel 2024, attiva in manutenzione stabilimenti, retrofit M&E e HVAC, ristrutturazione/fit-out industriale e progettazione.",
@@ -587,45 +579,44 @@ const PROJECTS = [
 
 const css = `
 :root {
-  --hec-green: #2f8f29;
-  --hec-green-bright: #4caf26;
-  --hec-forest: #0b5d4c;
-  --hec-dark: #0f2922;
-  --hec-text: #1f2933;
-  --hec-muted: #52606d;
-  --hec-border: #d6e4dc;
-  --hec-soft: #f2f8f4;
+  --hec-green: #1f8a70;
+  --hec-green-bright: #43a047;
+  --hec-forest: #136f63;
+  --hec-dark: #1c2b28;
+  --hec-text: #22302d;
+  --hec-muted: #5a6c68;
+  --hec-border: #dce7e3;
+  --hec-soft: #f5f8f7;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--hec-text); background: #fff; line-height: 1.6; }
 .hec-shell { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 
-.hec-header { position: sticky; top: 0; z-index: 60; background: #fff; border-bottom: 1px solid var(--hec-border); box-shadow: 0 2px 10px rgba(11, 93, 76, 0.08); }
-.hec-header-inner { max-width: 1320px; margin: 0 auto; padding: 8px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hec-header { position: sticky; top: 0; z-index: 60; width: 100%; background: #fff; border-bottom: 1px solid var(--hec-border); box-shadow: 0 2px 8px rgba(19, 111, 99, 0.06); }
+.hec-header-inner { max-width: 1360px; margin: 0 auto; padding: 4px 16px; min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .hec-brand { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; cursor: pointer; flex-shrink: 0; }
-.hec-brand img { height: 38px; width: auto; object-fit: contain; display: block; }
+.hec-brand img { height: 32px; width: auto; object-fit: contain; display: block; }
 
 .hec-nav { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; }
 .hec-nav-item { position: relative; flex-shrink: 0; }
-.hec-nav-btn { border: 0; background: none; padding: 10px 8px; font-size: 0.84rem; font-weight: 700; color: var(--hec-dark); text-transform: uppercase; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: color 0.18s ease, border-color 0.18s ease; }
+.hec-nav-btn { border: 0; background: none; padding: 8px 7px; font-size: 0.8rem; font-weight: 700; color: var(--hec-dark); text-transform: uppercase; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: color 0.18s ease, border-color 0.18s ease; }
 .hec-nav-btn.active, .hec-nav-btn:hover { color: var(--hec-green); border-bottom-color: var(--hec-green-bright); }
 
 .hec-dropdown {
   position: absolute; top: 100%; left: 0; min-width: 245px;
   background: #fff; border: 1px solid var(--hec-border); border-top: 3px solid var(--hec-forest);
-  box-shadow: 0 12px 26px rgba(15, 41, 34, 0.14); z-index: 80;
+  box-shadow: 0 10px 24px rgba(28, 43, 40, 0.1); z-index: 80;
   opacity: 0; transform: translateY(6px); pointer-events: none; visibility: hidden;
   transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
 }
 .hec-dropdown.open { opacity: 1; transform: translateY(0); pointer-events: auto; visibility: visible; }
-.hec-dropdown button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #edf4ef; background: none; padding: 10px 14px; font-size: 0.84rem; color: var(--hec-dark); cursor: pointer; }
+.hec-dropdown button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #edf3f1; background: none; padding: 10px 14px; font-size: 0.84rem; color: var(--hec-dark); cursor: pointer; }
 .hec-dropdown button:last-child { border-bottom: 0; }
 .hec-dropdown button:hover { background: var(--hec-soft); color: var(--hec-green); }
 
 .hec-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
-/* 1 cờ duy nhất, hover xổ ra 4 cờ (không chữ) */
 .hec-lang-wrap { position: relative; }
 .hec-lang-trigger {
   display: inline-flex; align-items: center; gap: 4px;
@@ -639,7 +630,7 @@ main { flex: 1; }
   position: absolute; top: calc(100% + 4px); right: 0;
   display: flex; flex-direction: column; gap: 4px; padding: 6px;
   background: #fff; border: 1px solid var(--hec-border); border-top: 3px solid var(--hec-forest);
-  border-radius: 8px; box-shadow: 0 12px 24px rgba(15, 41, 34, 0.16); z-index: 90;
+  border-radius: 8px; box-shadow: 0 10px 22px rgba(28, 43, 40, 0.12); z-index: 90;
   opacity: 0; transform: translateY(6px); pointer-events: none; visibility: hidden;
   transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
 }
@@ -652,72 +643,72 @@ main { flex: 1; }
 .hec-lang-option:hover { background: var(--hec-soft); transform: scale(1.06); }
 .hec-lang-option.active { background: var(--hec-soft); border-color: var(--hec-green); }
 
-.hec-pdf-btn { display: inline-flex; flex-direction: column; justify-content: center; padding: 6px 14px; border-radius: 7px; background: linear-gradient(135deg, var(--hec-forest), var(--hec-green)); color: #fff; text-decoration: none; line-height: 1.15; white-space: nowrap; }
-.hec-pdf-btn span:first-child { font-size: 0.72rem; opacity: 0.92; }
-.hec-pdf-btn span:last-child { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.3px; }
+.hec-pdf-btn { display: inline-flex; flex-direction: column; justify-content: center; padding: 5px 12px; border-radius: 7px; background: linear-gradient(135deg, var(--hec-forest), var(--hec-green)); color: #fff; text-decoration: none; line-height: 1.15; white-space: nowrap; }
+.hec-pdf-btn span:first-child { font-size: 0.7rem; opacity: 0.92; }
+.hec-pdf-btn span:last-child { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.3px; }
 .hec-burger { display: none; border: 1px solid var(--hec-border); background: #fff; border-radius: 6px; padding: 7px 11px; font-weight: 700; cursor: pointer; }
 
-.hec-banner { position: relative; color: #fff; padding: 54px 20px; background: linear-gradient(90deg, rgba(11, 93, 76, 0.94) 36%, rgba(47, 143, 41, 0.74) 100%), var(--banner-img) center/cover no-repeat; }
-.hec-banner-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
-.hec-banner h1 { margin: 0 0 8px; font-size: clamp(1.85rem, 3.4vw, 2.55rem); }
-.hec-slogan { font-size: 0.95rem; font-weight: 800; color: #d9f99d; text-transform: uppercase; }
-.hec-breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.9rem; color: #dcfce7; }
+.hec-banner {
+  position: relative; width: 100vw; max-width: 100%; margin-left: calc(50% - 50vw);
+  color: #fff; padding: 24px 20px; min-height: 118px; display: flex; align-items: center;
+  background: linear-gradient(90deg, rgba(19, 111, 99, 0.9) 38%, rgba(47, 138, 112, 0.72) 100%), var(--banner-img) center/cover no-repeat;
+}
+.hec-banner-inner { width: 100%; max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.hec-banner h1 { margin: 0 0 4px; font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.2; }
+.hec-slogan { font-size: 0.92rem; font-weight: 700; color: #e6f7f2; text-transform: uppercase; }
+.hec-breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.88rem; color: #e6f7f2; }
 .hec-breadcrumb button { border: 0; background: none; color: #fff; text-decoration: underline; cursor: pointer; padding: 0; font-size: inherit; }
 
-/* Phông xanh lục đặc trưng của HIEP E&C cho phần Lĩnh vực hoạt động */
-.hec-services-stage { background: linear-gradient(180deg, #0b5d4c 0%, #094f41 100%); color: #fff; padding: 48px 20px; }
+/* Nền trắng/xám nhạt & thẻ trắng viền mảnh đồng bộ phần Giới thiệu */
+.hec-services-stage { background: var(--hec-soft); color: var(--hec-text); padding: 44px 20px; border-top: 1px solid var(--hec-border); border-bottom: 1px solid var(--hec-border); }
 .hec-services-inner { max-width: 1120px; margin: 0 auto; }
-.hec-services-stage .hec-section-head h2 { color: #fff; }
-.hec-services-stage .hec-tabs { border-bottom-color: rgba(255, 255, 255, 0.24); }
-.hec-services-stage .hec-tab { background: rgba(255, 255, 255, 0.12); color: #ecfdf5; border-color: rgba(255, 255, 255, 0.28); }
-.hec-services-stage .hec-tab.active { background: var(--hec-green-bright); color: #0b2419; border-color: var(--hec-green-bright); }
-.hec-service-tile { background: transparent; border: 0; padding: 0; color: #fff; display: flex; flex-direction: column; gap: 12px; }
-.hec-service-tile img { border-radius: 14px; }
-.hec-service-tile h3 { margin: 0; font-size: 1.25rem; color: #fff; }
-.hec-service-tile p { margin: 0; font-size: 0.93rem; color: rgba(236, 253, 245, 0.9); line-height: 1.5; }
+.hec-services-stage .hec-section-head h2 { color: var(--hec-forest); }
+.hec-service-tile { background: #fff; border: 1px solid var(--hec-border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.hec-service-tile-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.hec-service-tile h3 { margin: 0; font-size: 1.12rem; color: var(--hec-forest); }
+.hec-service-tile p { margin: 0; font-size: 0.92rem; color: var(--hec-muted); line-height: 1.55; }
 
 .hec-container { max-width: 1120px; margin: 0 auto; padding: 44px 20px; }
 .hec-section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; }
 .hec-section-head h2 { margin: 0; color: var(--hec-forest); }
 
-.hec-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.hec-card { border: 1px solid var(--hec-border); border-radius: 10px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.hec-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.hec-card { border: 1px solid var(--hec-border); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
 .hec-card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
 .hec-card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--hec-forest); }
 
-.hec-slider { border: 1px solid var(--hec-border); border-radius: 12px; overflow: hidden; background: var(--hec-soft); }
+.hec-slider { border: 1px solid var(--hec-border); border-radius: 12px; overflow: hidden; background: #fff; }
 .hec-slide-grid { display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch; }
 .hec-slide-content { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-.hec-slider-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: #fff; border-top: 1px solid var(--hec-border); flex-wrap: wrap; }
+.hec-slider-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: var(--hec-soft); border-top: 1px solid var(--hec-border); flex-wrap: wrap; }
 .hec-dots { display: flex; gap: 6px; flex-wrap: wrap; }
 .hec-dot { width: 10px; height: 10px; border-radius: 999px; border: 0; background: #cbd5e1; cursor: pointer; padding: 0; }
 .hec-dot.active { width: 24px; background: var(--hec-green); }
 
-.hec-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; border-bottom: 2px solid var(--hec-border); padding-bottom: 12px; }
-.hec-tab { border: 1px solid var(--hec-border); background: #fff; color: var(--hec-dark); padding: 9px 15px; border-radius: 6px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+.hec-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid var(--hec-border); padding-bottom: 12px; }
+.hec-tab { border: 1px solid var(--hec-border); background: #fff; color: var(--hec-dark); padding: 8px 14px; border-radius: 7px; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
 .hec-tab.active { background: var(--hec-green); color: #fff; border-color: var(--hec-green); }
 
-.hec-media { position: relative; background: #e6f0ea; overflow: hidden; border-radius: 14px; }
+.hec-media { position: relative; background: #eef4f2; overflow: hidden; }
 .hec-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hec-media-note { display: none; position: absolute; inset: 0; padding: 14px; text-align: center; font-size: 0.82rem; color: var(--hec-dark); }
 .hec-media.broken .hec-media-note { display: flex; flex-direction: column; justify-content: center; align-items: center; }
 
-.hec-table-wrap { overflow-x: auto; border: 1px solid var(--hec-border); border-radius: 10px; }
+.hec-table-wrap { overflow-x: auto; border: 1px solid var(--hec-border); border-radius: 12px; }
 table { width: 100%; border-collapse: collapse; min-width: 660px; }
 th, td { padding: 12px 14px; border-bottom: 1px solid var(--hec-border); text-align: left; font-size: 0.92rem; }
 th { background: var(--hec-soft); color: var(--hec-forest); font-weight: 700; }
 
-.hec-cta-strip { background: var(--hec-forest); color: #fff; padding: 32px 20px; }
-.hec-cta-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
-.hec-btn-accent { display: inline-block; padding: 10px 18px; border-radius: 6px; background: var(--hec-green-bright); color: #0b2419; text-decoration: none; font-weight: 800; border: 0; cursor: pointer; }
+.hec-btn-accent { display: inline-block; padding: 9px 16px; border-radius: 7px; background: var(--hec-green); color: #fff; text-decoration: none; font-weight: 700; border: 0; cursor: pointer; font-size: 0.88rem; }
+.hec-btn-accent:hover { background: var(--hec-forest); }
 
-.hec-footer { background: var(--hec-dark); color: #cbd5e1; padding: 38px 20px 22px; font-size: 0.88rem; }
+.hec-footer { background: var(--hec-dark); color: #d4e0dd; padding: 38px 20px 22px; font-size: 0.88rem; }
 .hec-footer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
 .hec-footer h4 { margin: 0 0 10px; color: #fff; font-size: 0.96rem; }
 .hec-footer ul { list-style: none; padding: 0; margin: 0; }
 .hec-footer li { margin-bottom: 6px; }
-.hec-footer button { border: 0; background: none; color: #cbd5e1; padding: 0; cursor: pointer; text-align: left; font-size: inherit; }
-.hec-footer button:hover { color: #bbf7d0; text-decoration: underline; }
+.hec-footer button { border: 0; background: none; color: #d4e0dd; padding: 0; cursor: pointer; text-align: left; font-size: inherit; }
+.hec-footer button:hover { color: #a7f3d0; text-decoration: underline; }
 .hec-copy { max-width: 1120px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14); text-align: center; font-size: 0.82rem; }
 
 @media (max-width: 1120px) {
@@ -999,16 +990,20 @@ export default function App() {
                   {SERVICES.map((srv) => (
                     <article key={srv.id} className="hec-service-tile">
                       <SafeMedia src={srv.banner} alt={srv.i18n[lang].title} height={225} />
-                      <h3>{srv.i18n[lang].title}</h3>
-                      <p>{srv.i18n[lang].summary}</p>
-                      <button
-                        type="button"
-                        className="hec-tab active"
-                        style={{ alignSelf: "flex-start", marginTop: 4 }}
-                        onClick={() => navigate("services", { serviceId: srv.id })}
-                      >
-                        {t.detailService}
-                      </button>
+                      <div className="hec-service-tile-body">
+                        <div>
+                          <h3>{srv.i18n[lang].title}</h3>
+                          <p style={{ marginTop: 6 }}>{srv.i18n[lang].summary}</p>
+                        </div>
+                        <button
+                          type="button"
+                          className="hec-tab active"
+                          style={{ alignSelf: "flex-start" }}
+                          onClick={() => navigate("services", { serviceId: srv.id })}
+                        >
+                          {t.detailService}
+                        </button>
+                      </div>
                     </article>
                   ))}
                 </div>
@@ -1140,7 +1135,9 @@ export default function App() {
                 {activeService.i18n[lang].subs.map((subTitle, i) => (
                   <article key={subTitle} className="hec-service-tile">
                     <SafeMedia src={activeService.subImages[i]} alt={subTitle} height={210} />
-                    <h3>{subTitle}</h3>
+                    <div className="hec-service-tile-body">
+                      <h3>{subTitle}</h3>
+                    </div>
                   </article>
                 ))}
               </div>
@@ -1280,20 +1277,6 @@ export default function App() {
             </div>
           </div>
         )}
-
-        <section className="hec-cta-strip">
-          <div className="hec-cta-inner">
-            <div>
-              <h2 style={{ margin: "0 0 4px", color: "#fff" }}>{t.ctaTitle}</h2>
-              <p style={{ margin: 0, color: "#dcfce7" }}>
-                Mr. Nguyen Duc Hiep • (+84) 936 430 383 • nguyenhiep.ec@gmail.com
-              </p>
-            </div>
-            <button type="button" className="hec-btn-accent" onClick={() => navigate("contact")}>
-              {t.ctaBtn}
-            </button>
-          </div>
-        </section>
       </main>
 
       <footer className="hec-footer">

@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const MEDIA = {
-  logo: "/images/logo-hiep-ec.png",
+  logo: "/images/logo-hiep-ec.jpg",
+  menuIcon: "/images/menu.png",
+  flagVi: "/images/flag-vi.png",
+  flagEn: "/images/flag-en.png",
+  flagJa: "/images/flag-ja.png",
+  flagIt: "/images/flag-it.png",
   heroBuilding: "/images/hero-building.jpg",
   roofInspection: "/images/roof-inspection.jpg",
   aboutDuctHex: "/images/about-duct-hex.jpg",
@@ -23,10 +28,10 @@ const MEDIA = {
 };
 
 const LANGS = [
-  { code: "vi", label: "Tiếng Việt", flag: "🇻🇳" },
-  { code: "en", label: "English", flag: "🇬🇧" },
-  { code: "ja", label: "日本語", flag: "🇯🇵" },
-  { code: "it", label: "Italiano", flag: "🇮🇹" },
+  { code: "vi", label: "VN", fullLabel: "Tiếng Việt", flagSrc: MEDIA.flagVi },
+  { code: "en", label: "EN", fullLabel: "English", flagSrc: MEDIA.flagEn },
+  { code: "ja", label: "JA", fullLabel: "日本語", flagSrc: MEDIA.flagJa },
+  { code: "it", label: "IT", fullLabel: "Italiano", flagSrc: MEDIA.flagIt },
 ];
 
 const I18N = {
@@ -37,7 +42,7 @@ const I18N = {
     capacity: "Năng lực công ty",
     projects: "Dự án",
     contact: "Liên hệ",
-    slogan: "Build right! • Hồ sơ năng lực 2026",
+    slogan: "Build right!",
     focusTitle: "Lĩnh vực hoạt động trọng tâm",
     allServices: "Xem tất cả lĩnh vực",
     detailService: "Chi tiết lĩnh vực",
@@ -56,18 +61,19 @@ const I18N = {
       "Thành lập năm 2024, tập trung vào bảo trì nhà xưởng, cải tạo M&E & điều hòa, cải tạo – fit-out nhà xưởng và thiết kế xây dựng.",
     valuesTitle: "Định hướng triển khai",
     valuesBody:
-      "Thi công đúng kỹ thuật, hạn chế gián đoạn vận hành, kiểm soát bản vẽ & bàn giao. Địa chỉ trụ sở, mã số thuế và chứng chỉ năng lực chờ cập nhật từ hồ sơ pháp lý.",
+      "Thi công đúng kỹ thuật, hạn chế gián đoạn vận hành, kiểm soát bản vẽ & bàn giao. Địa chỉ trụ sở: Văn phòng Dream Station, Tầng 2, Tòa nhà UDIC N04, Đường Hoàng Đạo Thúy, Phường Yên Hòa, TP Hà Nội, Việt Nam.",
     pendingTitle: "Hạng mục hồ sơ cần bổ sung",
     contactPerson: "Người phụ trách",
     phoneLabel: "Điện thoại",
-    emailLabel: "Email",
+    emailLabel: "Mail",
     quoteTitle: "Yêu cầu báo giá / Khảo sát",
     quoteBody:
       "Gửi quy mô mặt bằng, hạng mục (bảo trì, M&E, fit-out, thiết kế) và thời gian dự kiến.",
-    quoteBtn: "Gửi email báo giá",
+    quoteBtn: "Gửi mail báo giá",
     footerIntro: "Giới thiệu",
     footerAddress: "Địa chỉ liên hệ",
-    addressPending: "Chờ cập nhật địa chỉ văn phòng chính thức",
+    addressPending:
+      "Văn phòng Dream Station, Tầng 2, Tòa nhà UDIC N04, Đường Hoàng Đạo Thúy, Phường Yên Hòa, TP Hà Nội, Việt Nam",
     colNo: "STT",
     colClient: "Khách hàng / Dự án",
     colNation: "Quốc gia",
@@ -81,7 +87,7 @@ const I18N = {
     capacity: "Capabilities",
     projects: "Projects",
     contact: "Contact",
-    slogan: "Build right! • Company Profile 2026",
+    slogan: "Build right!",
     focusTitle: "Our Services",
     allServices: "All services",
     detailService: "Service details",
@@ -100,18 +106,19 @@ const I18N = {
       "Established in 2024, focusing on factory maintenance, M&E & AC retrofitting, factory renovation & fit-out, and construction design.",
     valuesTitle: "Execution Approach",
     valuesBody:
-      "Right-first-time engineering, minimal downtime, and disciplined drawing/handover control. Registered address, tax ID, and certificates are pending official profile updates.",
+      "Right-first-time engineering, minimal downtime, and disciplined drawing/handover control. Office: Dream Station Office, 2nd Floor, UDIC N04 Building, Hoang Dao Thuy Street, Yen Hoa Ward, Hanoi, Vietnam.",
     pendingTitle: "Pending Profile Documentation",
     contactPerson: "Contact Person",
     phoneLabel: "Phone",
-    emailLabel: "Email",
+    emailLabel: "Mail",
     quoteTitle: "Quotation / Site Survey",
     quoteBody:
       "Share floor area, scope (maintenance, M&E, fit-out, design), and target schedule.",
-    quoteBtn: "Email for quote",
+    quoteBtn: "Mail for quote",
     footerIntro: "About",
     footerAddress: "Contact Address",
-    addressPending: "Official office address pending update",
+    addressPending:
+      "Dream Station Office, 2nd Floor, UDIC N04 Building, Hoang Dao Thuy Street, Yen Hoa Ward, Hanoi, Vietnam",
     colNo: "No.",
     colClient: "Client / Project",
     colNation: "Nation",
@@ -125,7 +132,7 @@ const I18N = {
     capacity: "会社能力",
     projects: "実績・案件",
     contact: "お問い合わせ",
-    slogan: "Build right! • Company Profile 2026",
+    slogan: "Build right!",
     focusTitle: "主要事業分野",
     allServices: "すべての分野を見る",
     detailService: "詳細を見る",
@@ -144,17 +151,18 @@ const I18N = {
       "2024年設立。工場メンテナンス、M&E・空調改修、工場改装・内装フィットアウト、建築設計を手掛けています。",
     valuesTitle: "施工・対応方針",
     valuesBody:
-      "確かな技術施工、稼働停止の最小化、図面・引き渡し管理を重視。所在地・税番・認証情報は公式資料の反映待ちです。",
+      "確かな技術施工、稼働停止の最小化、図面・引き渡し管理を重視。所在地：Dream Station Office, 2nd Floor, UDIC N04 Building, Hoang Dao Thuy Street, Yen Hoa Ward, Hanoi, Vietnam。",
     pendingTitle: "追加予定の資料項目",
     contactPerson: "担当者",
     phoneLabel: "電話",
-    emailLabel: "メール",
+    emailLabel: "Mail",
     quoteTitle: "見積・現地調査のご依頼",
     quoteBody: "面積、対象範囲（保守・M&E・内装・設計）、ご希望時期をお知らせください。",
     quoteBtn: "メールで見積依頼",
     footerIntro: "会社案内",
     footerAddress: "連絡先",
-    addressPending: "正式な事務所住所は更新待ちです",
+    addressPending:
+      "Dream Station Office, 2nd Floor, UDIC N04 Building, Hoang Dao Thuy Street, Yen Hoa Ward, Hanoi, Vietnam",
     colNo: "No.",
     colClient: "顧客・案件",
     colNation: "国名",
@@ -168,7 +176,7 @@ const I18N = {
     capacity: "Competenze",
     projects: "Progetti",
     contact: "Contatti",
-    slogan: "Build right! • Company Profile 2026",
+    slogan: "Build right!",
     focusTitle: "Aree di attività principali",
     allServices: "Tutte le attività",
     detailService: "Dettagli attività",
@@ -187,18 +195,19 @@ const I18N = {
       "Fondata nel 2024, attiva in manutenzione stabilimenti, retrofit M&E e HVAC, ristrutturazione/fit-out industriale e progettazione.",
     valuesTitle: "Approccio operativo",
     valuesBody:
-      "Esecuzione a regola d'arte, fermo impianto ridotto al minimo e controllo disegni/consegna. Sede legale, P.IVA e certificazioni in attesa di aggiornamento.",
+      "Esecuzione a regola d'arte, fermo impianto ridotto al minimo e controllo disegni/consegna. Sede: Dream Station Office, 2nd Floor, UDIC N04 Building, Hoang Dao Thuy Street, Yen Hoa Ward, Hanoi, Vietnam.",
     pendingTitle: "Documentazione da integrare",
     contactPerson: "Referente",
     phoneLabel: "Telefono",
-    emailLabel: "Email",
+    emailLabel: "Mail",
     quoteTitle: "Preventivo / Sopralluogo",
     quoteBody:
       "Indica superficie, ambito (manutenzione, M&E, fit-out, progettazione) e tempistiche.",
-    quoteBtn: "Invia email preventivo",
+    quoteBtn: "Invia mail preventivo",
     footerIntro: "Azienda",
     footerAddress: "Sede e contatti",
-    addressPending: "Indirizzo ufficiale in aggiornamento",
+    addressPending:
+      "Dream Station Office, 2nd Floor, UDIC N04 Building, Hoang Dao Thuy Street, Yen Hoa Ward, Hanoi, Vietnam",
     colNo: "N.",
     colClient: "Cliente / Progetto",
     colNation: "Paese",
@@ -591,18 +600,20 @@ main { flex: 1; }
 
 .hec-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
+/* Language switcher: chỉ hiển thị ảnh lá cờ */
 .hec-lang-wrap { position: relative; }
 .hec-lang-trigger {
-  display: inline-flex; align-items: center; gap: 6px;
-  border: 1px solid var(--hec-border); background: #fff; border-radius: 7px;
-  padding: 6px 12px; font-size: 1.2rem; line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--hec-border); background: #fff; border-radius: 8px;
+  padding: 6px 8px; line-height: 1; cursor: pointer;
   transition: border-color 0.16s ease, background 0.16s ease;
 }
 .hec-lang-trigger:hover { border-color: var(--hec-green); background: var(--hec-soft); }
-.hec-lang-caret { font-size: 0.72rem; color: var(--hec-muted); }
+.hec-lang-flag { width: 34px; height: 22px; object-fit: cover; border-radius: 3px; border: 1px solid rgba(28, 43, 40, 0.16); display: block; }
+
 .hec-lang-menu {
-  position: absolute; top: calc(100% + 6px); right: 0;
-  display: flex; flex-direction: column; gap: 4px; padding: 6px;
+  position: absolute; top: calc(100% + 6px); right: 0; min-width: 56px;
+  display: flex; flex-direction: column; gap: 5px; padding: 6px;
   background: #fff; border: 1px solid var(--hec-border); border-top: 3px solid var(--hec-forest);
   border-radius: 8px; box-shadow: 0 12px 24px rgba(28, 43, 40, 0.14); z-index: 90;
   opacity: 0; transform: translateY(6px); pointer-events: none; visibility: hidden;
@@ -610,14 +621,16 @@ main { flex: 1; }
 }
 .hec-lang-menu.open { opacity: 1; transform: translateY(0); pointer-events: auto; visibility: visible; }
 .hec-lang-option {
+  display: flex; align-items: center; justify-content: center;
   border: 1px solid transparent; background: none; border-radius: 6px;
-  padding: 7px 12px; font-size: 1.3rem; line-height: 1; cursor: pointer;
-  transition: background 0.15s ease, transform 0.15s ease;
+  padding: 4px; cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
-.hec-lang-option:hover { background: var(--hec-soft); transform: scale(1.06); }
+.hec-lang-option:hover { background: var(--hec-soft); }
 .hec-lang-option.active { background: var(--hec-soft); border-color: var(--hec-green); }
 
-.hec-burger { display: none; border: 1px solid var(--hec-border); background: #fff; border-radius: 6px; padding: 8px 14px; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+.hec-burger { display: none; align-items: center; justify-content: center; border: 1px solid var(--hec-border); background: #fff; border-radius: 6px; padding: 8px 10px; font-size: 0.95rem; font-weight: 700; cursor: pointer; line-height: 1; }
+.hec-burger img { width: 24px; height: 24px; object-fit: contain; display: block; }
 
 .hec-banner {
   position: relative; width: 100vw; max-width: 100%; margin-left: calc(50% - 50vw);
@@ -686,7 +699,7 @@ th { background: var(--hec-soft); color: var(--hec-forest); font-weight: 700; }
 
 @media (max-width: 1120px) {
   .hec-header-inner { height: auto; min-height: 84px; flex-wrap: wrap; padding: 10px 18px; }
-  .hec-burger { display: inline-block; }
+  .hec-burger { display: inline-flex; }
   .hec-nav { display: none; width: 100%; height: auto; flex-direction: column; align-items: stretch; padding-top: 8px; order: 4; gap: 2px; }
   .hec-nav.open { display: flex; }
   .hec-nav-item { height: auto; display: block; }
@@ -719,6 +732,7 @@ export default function App() {
   const [hoveredMenu, setHoveredMenu] = useState("");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [logoBroken, setLogoBroken] = useState(false);
+  const [menuIconBroken, setMenuIconBroken] = useState(false);
   const closeTimerRef = useRef(null);
 
   const t = I18N[lang] || I18N.vi;
@@ -829,9 +843,15 @@ export default function App() {
           <button
             type="button"
             className="hec-burger"
+            aria-label="Menu"
+            aria-expanded={mobileNavOpen}
             onClick={() => setMobileNavOpen((v) => !v)}
           >
-            Menu
+            {!menuIconBroken ? (
+              <img src={MEDIA.menuIcon} alt="Menu" onError={() => setMenuIconBroken(true)} />
+            ) : (
+              "Menu"
+            )}
           </button>
 
           <nav className={`hec-nav ${mobileNavOpen ? "open" : ""}`} aria-label="Main navigation">
@@ -886,12 +906,11 @@ export default function App() {
               <button
                 type="button"
                 className="hec-lang-trigger"
-                title={activeLang.label}
-                aria-label={activeLang.label}
+                title={activeLang.fullLabel}
+                aria-label={activeLang.fullLabel}
                 onClick={() => setHoveredMenu((cur) => (cur === "lang" ? "" : "lang"))}
               >
-                <span>{activeLang.flag}</span>
-                <span className="hec-lang-caret">▾</span>
+                <img className="hec-lang-flag" src={activeLang.flagSrc} alt={activeLang.fullLabel} />
               </button>
 
               <div className={`hec-lang-menu ${hoveredMenu === "lang" ? "open" : ""}`}>
@@ -899,8 +918,8 @@ export default function App() {
                   <button
                     key={l.code}
                     type="button"
-                    title={l.label}
-                    aria-label={l.label}
+                    title={l.fullLabel}
+                    aria-label={l.fullLabel}
                     className={`hec-lang-option ${lang === l.code ? "active" : ""}`}
                     onClick={() => {
                       setLang(l.code);
@@ -908,7 +927,7 @@ export default function App() {
                       setHoveredMenu("");
                     }}
                   >
-                    {l.flag}
+                    <img className="hec-lang-flag" src={l.flagSrc} alt={l.fullLabel} />
                   </button>
                 ))}
               </div>
@@ -1188,10 +1207,11 @@ export default function App() {
                 <div className="hec-card-body">
                   <h3>{t.contact}</h3>
                   <p><strong>{t.contactPerson}:</strong> Mr. Nguyen Duc Hiep</p>
+                  <p><strong>{t.footerAddress}:</strong> {t.addressPending}</p>
                   <p><strong>{t.phoneLabel}:</strong> <a href="tel:+84936430383">(+84) 936 430 383</a></p>
                   <p style={{ margin: 0 }}>
                     <strong>{t.emailLabel}:</strong>{" "}
-                    <a href="mailto:nguyenhiep.ec@gmail.com">nguyenhiep.ec@gmail.com</a>
+                    <a href="mailto:info@hiepec.com">info@hiepec.com</a>
                   </p>
                 </div>
               </div>
@@ -1202,7 +1222,7 @@ export default function App() {
                     <p style={{ color: "var(--hec-muted)" }}>{t.quoteBody}</p>
                   </div>
                   <a
-                    href="mailto:nguyenhiep.ec@gmail.com?subject=HIEP%20E%26C%20-%20Quote%20Request"
+                    href="mailto:info@hiepec.com?subject=HIEP%20E%26C%20-%20Quote%20Request"
                     className="hec-btn-accent"
                     style={{ alignSelf: "flex-start" }}
                   >
@@ -1246,7 +1266,7 @@ export default function App() {
             <ul>
               <li>{t.addressPending}</li>
               <li>{t.phoneLabel}: (+84) 936 430 383</li>
-              <li>{t.emailLabel}: nguyenhiep.ec@gmail.com</li>
+              <li>{t.emailLabel}: info@hiepec.com</li>
             </ul>
           </div>
         </div>

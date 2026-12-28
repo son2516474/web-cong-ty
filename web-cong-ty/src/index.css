@@ -4,5 +4,13 @@ nav { position: sticky; top: 0; display: flex; flex-wrap: wrap; justify-content:
 nav a { margin-left: 16px; color: #0b5ed7; text-decoration: none; }
 header { padding: 96px 24px; text-align: center; color: white; background: #0b3d91; }
 section { max-width: 900px; margin: 0 auto; padding: 48px 24px; scroll-margin-top: 60px; }
+
+section.hec-banner,
+section.hec-services-stage {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+
 .luoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .the { border: 1px solid #ddd; border-radius: 12px; padding: 20px; }

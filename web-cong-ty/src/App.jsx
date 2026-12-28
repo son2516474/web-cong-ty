@@ -633,7 +633,7 @@ main { flex: 1; }
 .hec-burger img { width: 24px; height: 24px; object-fit: contain; display: block; }
 
 .hec-banner {
-  position: relative; width: 100vw; max-width: 100%; margin-left: calc(50% - 50vw);
+  position: relative; width: 100%;
   color: #fff; padding: 34px 24px; min-height: 152px; display: flex; align-items: center;
   background: linear-gradient(90deg, rgba(19, 111, 99, 0.92) 40%, rgba(47, 138, 112, 0.72) 100%), var(--banner-img) center/cover no-repeat;
 }
@@ -969,7 +969,7 @@ export default function App() {
                 <div className="hec-grid-2">
                   {SERVICES.map((srv) => (
                     <article key={srv.id} className="hec-service-tile">
-                      <SafeMedia src={srv.banner} alt={srv.i18n[lang].title} height={280} />
+                      <SafeMedia key={srv.banner} src={srv.banner} alt={srv.i18n[lang].title} height={280} />
                       <div className="hec-service-tile-body">
                         <div>
                           <h3>{srv.i18n[lang].title}</h3>
@@ -1000,7 +1000,7 @@ export default function App() {
 
               <div className="hec-slider">
                 <div className="hec-slide-grid">
-                  <SafeMedia src={activeSlide.image} alt={activeSlide.client} height={400} />
+                  <SafeMedia key={activeSlide.image} src={activeSlide.image} alt={activeSlide.client} height={400} />
                   <div className="hec-slide-content">
                     <div>
                       <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--hec-green)" }}>
@@ -1052,6 +1052,7 @@ export default function App() {
                       <button
                         key={prj.no}
                         type="button"
+                        aria-label={`Slide ${idx + 1}`}
                         className={`hec-dot ${idx === slideIndex ? "active" : ""}`}
                         onClick={() => setSlideIndex(idx)}
                       />
@@ -1067,14 +1068,14 @@ export default function App() {
           <div className="hec-container">
             <div id="overview" className="hec-grid-2">
               <div className="hec-card">
-                <SafeMedia src={MEDIA.roofInspection} alt={t.aboutTitle} height={300} />
+                <SafeMedia key={MEDIA.roofInspection} src={MEDIA.roofInspection} alt={t.aboutTitle} height={300} />
                 <div className="hec-card-body">
                   <h3>{t.aboutTitle}</h3>
                   <p style={{ margin: 0 }}>{t.aboutBody}</p>
                 </div>
               </div>
               <div id="values" className="hec-card">
-                <SafeMedia src={MEDIA.aboutFactoryWalk} alt={t.valuesTitle} height={300} />
+                <SafeMedia key={MEDIA.aboutFactoryWalk} src={MEDIA.aboutFactoryWalk} alt={t.valuesTitle} height={300} />
                 <div className="hec-card-body">
                   <h3>{t.valuesTitle}</h3>
                   <p style={{ margin: 0 }}>{t.valuesBody}</p>
@@ -1114,7 +1115,7 @@ export default function App() {
               <div className="hec-grid-2">
                 {activeService.i18n[lang].subs.map((subTitle, i) => (
                   <article key={subTitle} className="hec-service-tile">
-                    <SafeMedia src={activeService.subImages[i]} alt={subTitle} height={260} />
+                    <SafeMedia key={activeService.subImages[i]} src={activeService.subImages[i]} alt={subTitle} height={260} />
                     <div className="hec-service-tile-body">
                       <h3>{subTitle}</h3>
                     </div>
@@ -1129,14 +1130,14 @@ export default function App() {
           <div className="hec-container">
             <div id="pending" className="hec-grid-2">
               <div className="hec-card">
-                <SafeMedia src={MEDIA.designBinhXuyen} alt="1/500" height={300} />
+                <SafeMedia key={MEDIA.designBinhXuyen} src={MEDIA.designBinhXuyen} alt="1/500" height={300} />
                 <div className="hec-card-body">
                   <h3>1/500 &amp; Shop Drawing</h3>
                   <p style={{ margin: 0 }}>{SERVICES[1].i18n[lang].summary}</p>
                 </div>
               </div>
               <div className="hec-card">
-                <SafeMedia src={MEDIA.designOneDreamCad} alt={t.pendingTitle} height={300} />
+                <SafeMedia key={MEDIA.designOneDreamCad} src={MEDIA.designOneDreamCad} alt={t.pendingTitle} height={300} />
                 <div className="hec-card-body">
                   <h3>{t.pendingTitle}</h3>
                   <p style={{ margin: 0 }}>{t.valuesBody}</p>
@@ -1203,12 +1204,16 @@ export default function App() {
           <div className="hec-container">
             <div className="hec-grid-2">
               <div className="hec-card">
-                <SafeMedia src={MEDIA.contactSite} alt={t.contact} height={280} />
+                <SafeMedia key={MEDIA.contactSite} src={MEDIA.contactSite} alt={t.contact} height={280} />
                 <div className="hec-card-body">
                   <h3>{t.contact}</h3>
                   <p><strong>{t.contactPerson}:</strong> Mr. Nguyen Duc Hiep</p>
                   <p><strong>{t.footerAddress}:</strong> {t.addressPending}</p>
                   <p><strong>{t.phoneLabel}:</strong> <a href="tel:+84936430383">(+84) 936 430 383</a></p>
+                  <p>
+                    <strong>{t.contact}:</strong>{" "}
+                    <a href="mailto:info@hiepec.com">info@hiepec.com</a>
+                  </p>
                   <p style={{ margin: 0 }}>
                     <strong>{t.emailLabel}:</strong>{" "}
                     <a href="mailto:info@hiepec.com">info@hiepec.com</a>
@@ -1219,15 +1224,8 @@ export default function App() {
                 <div className="hec-card-body">
                   <div>
                     <h3>{t.quoteTitle}</h3>
-                    <p style={{ color: "var(--hec-muted)" }}>{t.quoteBody}</p>
+                    <p style={{ color: "var(--hec-muted)", margin: 0 }}>{t.quoteBody}</p>
                   </div>
-                  <a
-                    href="mailto:info@hiepec.com?subject=HIEP%20E%26C%20-%20Quote%20Request"
-                    className="hec-btn-accent"
-                    style={{ alignSelf: "flex-start" }}
-                  >
-                    {t.quoteBtn}
-                  </a>
                 </div>
               </div>
             </div>

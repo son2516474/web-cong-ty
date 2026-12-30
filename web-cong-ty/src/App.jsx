@@ -561,15 +561,16 @@ const PROJECTS = [
 
 const css = `
 :root {
-  --hec-green: #1f8a70;
-  --hec-green-bright: #43a047;
-  --hec-forest: #136f63;
-  --hec-dark: #1c2b28;
-  --hec-text: #22302d;
-  --hec-muted: #526460;
-  --hec-border: #dce7e3;
-  --hec-soft: #f5f8f7;
+  --hec-green: #134066;        /* Màu xanh dương đậm theo mẫu (nút, tab active, chữ nhấn) */
+  --hec-green-bright: #1f5f94; /* Màu nhấn sáng hơn một chút (gạch chân menu khi hover/active) */
+  --hec-forest: #0d2c47;       /* Màu xanh navy đậm hơn (tiêu đề, hover nút) */
+  --hec-dark: #0a1f33;         /* Màu nền footer & chữ đậm */
+  --hec-text: #1c2833;         /* Màu chữ chính */
+  --hec-muted: #4a5d6e;        /* Màu chữ phụ */
+  --hec-border: #d5e0ea;       /* Màu viền thẻ */
+  --hec-soft: #f2f6fa;         /* Màu nền xám xanh rất nhạt */
 }
+
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--hec-text); background: #fff; font-size: 16px; line-height: 1.65; }
 .hec-shell { min-height: 100vh; display: flex; flex-direction: column; }
@@ -635,7 +636,7 @@ main { flex: 1; }
 .hec-banner {
   position: relative; width: 100%;
   color: #fff; padding: 34px 24px; min-height: 152px; display: flex; align-items: center;
-  background: linear-gradient(90deg, rgba(19, 111, 99, 0.92) 40%, rgba(47, 138, 112, 0.72) 100%), var(--banner-img) center/cover no-repeat;
+  background: linear-gradient(90deg, rgba(13, 44, 71, 0.93) 40%, rgba(19, 64, 102, 0.72) 100%), var(--banner-img) center/cover no-repeat;
 }
 .hec-banner-inner { width: 100%; max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
 .hec-banner h1 { margin: 0 0 6px; font-size: clamp(1.95rem, 3.2vw, 2.65rem); line-height: 1.15; letter-spacing: -0.01em; }
